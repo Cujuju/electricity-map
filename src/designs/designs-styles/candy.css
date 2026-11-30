@@ -1,0 +1,126 @@
+/* 08 — Candy brutalism */
+.design-candy .experiment-brand {
+  font: italic 700 34px var(--heading);
+  letter-spacing: -2px;
+}
+.design-candy .experiment-masthead {
+  border-bottom: 2px solid var(--ink);
+}
+.design-candy .experiment-hero {
+  position: relative;
+  padding: 35px 0 33px;
+}
+.design-candy .experiment-hero h1 {
+  line-height: 0.92;
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: -0.045em;
+  text-shadow: 3px 3px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.design-candy .experiment-hero-emblem {
+  border: 2px solid var(--ink);
+  background: var(--accent);
+  color: var(--accent-ink);
+  width: 175px;
+  height: 175px;
+  box-shadow: 6px 6px var(--ink);
+  transform: rotate(12deg);
+  border-radius: 35% 50% 35% 50%;
+}
+.design-candy .experiment-hero-emblem::before {
+  display: none;
+}
+.design-candy .experiment-hero-emblem > small {
+  font-size: 9px;
+  letter-spacing: 0;
+}
+.design-candy .experiment-toolbar {
+  border: 2px solid var(--ink);
+  background: var(--surface-alt);
+  padding: 12px 18px;
+  border-radius: var(--radius-exp);
+  box-shadow: 4px 4px var(--ink);
+  gap: 22px;
+}
+.design-candy .experiment-metrics {
+  gap: 20px;
+}
+.design-candy .experiment-metric {
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px var(--ink);
+  background: var(--surface-alt);
+}
+.design-candy .metric-national {
+  background: var(--accent);
+  color: var(--accent-ink);
+  --muted-ink: color-mix(in srgb, var(--accent-ink) 72%, transparent);
+}
+.design-candy .metric-range {
+  background: var(--surface);
+}
+.design-candy .experiment-metric strong {
+  font-size: 46px;
+  font-style: italic;
+  font-weight: 600;
+}
+.design-candy .experiment-chart-panel {
+  border: 2px solid var(--ink);
+  box-shadow: 5px 5px var(--ink);
+  background: var(--surface);
+}
+.design-candy .experiment-chart-heading h2 {
+  font-size: 26px;
+  font-style: italic;
+  font-weight: 600;
+}
+.design-candy .experiment-chart-stamp {
+  border: 1.5px solid var(--ink);
+  border-radius: 30px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  transform: rotate(5deg);
+}
+.design-candy .experiment-specimen {
+  border: 2px solid var(--ink);
+  background: var(--surface-alt);
+  box-shadow: 4px 4px var(--ink);
+}
+.design-candy .experiment-state-name > span {
+  border: 1.5px solid var(--ink);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+.design-candy .experiment-state-price strong {
+  font-style: italic;
+  font-weight: 600;
+  font-size: 55px;
+}
+.design-candy .experiment-state-note > p {
+  font-size: 19px;
+}
+.design-candy .experiment-rankings {
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px var(--ink);
+  background: var(--surface);
+}
+.design-candy .experiment-timeline {
+  border: 2px solid var(--ink);
+  background: var(--surface-alt);
+  box-shadow: 4px 4px var(--ink);
+}
+.design-candy .experiment-play {
+  background: var(--accent);
+  color: var(--accent-ink) !important;
+  border: 2px solid var(--ink);
+}
+.design-candy .experiment-section-label {
+  letter-spacing: 1px;
+}
+.design-candy .experiment-rankings h2 {
+  font-style: italic;
+  font-weight: 600;
+}
+.design-candy .experiment-footer {
+  padding-top: 28px;
+}

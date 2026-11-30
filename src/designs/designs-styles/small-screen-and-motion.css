@@ -1,0 +1,144 @@
+@media (max-width: 380px) {
+  .design-dashboard {
+    --hero-title-size: 30px;
+  }
+  .design-current select {
+    font-size: 9px;
+  }
+  .design-switcher {
+    padding: 0 11px;
+    gap: 7px;
+  }
+  .design-lab-button {
+    gap: 5px;
+  }
+  .design-lab-button > b {
+    display: none;
+  }
+  .design-current {
+    padding-left: 8px;
+  }
+  .theme-trigger-name {
+    display: none;
+  }
+  .experiment-main,
+  .design-brutalist .experiment-main,
+  .design-press .experiment-main {
+    padding: 0 15px;
+  }
+  .experiment-hero-emblem {
+    right: 0;
+    opacity: 0.35;
+  }
+  .experiment-metric {
+    padding: 11px 8px;
+  }
+  .experiment-metric strong {
+    font-size: 29px;
+  }
+  .experiment-metric > span {
+    letter-spacing: 0.25px;
+  }
+  .experiment-chart-heading {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+  .experiment-chart-heading h2 {
+    font-size: 20px;
+  }
+  .experiment-chart-heading p {
+    font-size: 9px;
+  }
+  .experiment-chart-stamp {
+    font-size: 9px;
+    padding: 7px 6px;
+  }
+  .design-chart {
+    min-height: 265px;
+  }
+  .experiment-chart-caption {
+    padding-left: 15px;
+    padding-right: 15px;
+    gap: 12px;
+  }
+  .experiment-color-key {
+    width: 85px;
+  }
+  .experiment-chart-caption > p {
+    font-size: 9px;
+  }
+  .experiment-specimen {
+    padding-left: 16px;
+    padding-right: 16px;
+    column-gap: 15px;
+  }
+  .experiment-state-name {
+    gap: 6px;
+  }
+  .experiment-state-name h2 {
+    font-size: 18px;
+  }
+  .experiment-state-name > span {
+    width: 27px;
+    height: 27px;
+    font-size: 14px;
+  }
+  .experiment-state-price strong {
+    font-size: 38px;
+  }
+  .experiment-state-facts {
+    gap: 15px;
+  }
+  .experiment-hero-copy > p {
+    max-width: 260px;
+  }
+  .design-brutalist .experiment-metric strong {
+    font-size: 39px;
+  }
+  .design-arcade .experiment-metric strong {
+    font-size: 25px;
+  }
+  .design-blueprint .experiment-metric strong {
+    font-size: 25px;
+  }
+  .design-blueprint .experiment-chart-heading h2 {
+    font-size: 14px;
+  }
+  .design-thermal .experiment-metric strong {
+    font-size: 41px;
+  }
+  .design-cosmic .experiment-metric strong {
+    font-size: 27px;
+  }
+  .design-analog .experiment-metric strong {
+    font-size: 25px;
+  }
+  .design-candy .experiment-metric strong {
+    font-size: 28px;
+  }
+  .design-tidal .experiment-metric strong {
+    font-size: 28px;
+  }
+  .design-press .experiment-metric strong {
+    font-size: 35px;
+  }
+  .experiment-timeline {
+    gap: 10px;
+    padding: 15px 13px;
+  }
+  .experiment-timeline-label {
+    min-width: 97px;
+  }
+  .experiment-timeline-step > button {
+    width: 23px;
+  }
+  .experiment-hero-emblem::before {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .design-card,
+  .design-state-mark .data-mark {
+    transition: none;
+  }
+}

@@ -1,0 +1,123 @@
+/* 09 — Tidal glass */
+.design-tidal .experiment-masthead {
+  height: 86px;
+}
+.design-tidal .experiment-brand {
+  font: 400 39px var(--heading);
+  font-style: italic;
+  letter-spacing: -2px;
+}
+.design-tidal .experiment-brand-icon {
+  display: block;
+  color: var(--accent);
+}
+.design-tidal .experiment-hero h1 {
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+}
+.design-tidal .experiment-hero-emblem {
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--accent) 12%, transparent),
+    color-mix(in srgb, var(--surface) 40%, transparent)
+  );
+  box-shadow:
+    inset 0 3px 13px color-mix(in srgb, var(--accent) 8%, transparent),
+    0 15px 50px color-mix(in srgb, var(--paper) 45%, transparent);
+  color: var(--accent);
+  border-radius: 42% 58% 66% 34% / 45% 35% 65% 55%;
+  transform: rotate(9deg);
+  height: 190px;
+  width: 200px;
+}
+.design-tidal .experiment-hero-emblem::before {
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  inset: 14px;
+  border-radius: inherit;
+}
+.design-tidal .experiment-hero-emblem > svg {
+  width: 88px;
+  opacity: 0.8;
+  stroke-width: 0.8;
+}
+.design-tidal .experiment-toolbar {
+  border: 1px solid var(--line-color);
+  background: var(--surface);
+  padding: 15px 20px;
+  border-radius: var(--radius-exp);
+}
+.design-tidal .experiment-metrics {
+  gap: 18px;
+}
+.design-tidal .experiment-metric {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--accent) 8%, var(--surface)),
+    var(--surface)
+  );
+  border-color: var(--line-color);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.design-tidal .experiment-metric strong {
+  font: 400 44px var(--heading);
+  letter-spacing: -2px;
+}
+.design-tidal .experiment-chart-panel {
+  background: linear-gradient(
+    140deg,
+    color-mix(in srgb, var(--accent) 6%, var(--surface)),
+    var(--surface)
+  );
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.design-tidal .experiment-chart-heading h2 {
+  font-weight: 400;
+  letter-spacing: -1px;
+  font-size: 26px;
+}
+.design-tidal .experiment-chart-stamp {
+  border-radius: var(--radius-exp);
+  background: var(--surface-alt);
+}
+.design-tidal .experiment-specimen {
+  background: linear-gradient(
+    150deg,
+    color-mix(in srgb, var(--accent) 8%, var(--surface)),
+    var(--surface)
+  );
+}
+.design-tidal .experiment-state-name > span {
+  font: 400 16px var(--body);
+  font-style: normal;
+  background: var(--surface-alt);
+}
+.design-tidal .experiment-state-price strong {
+  font-weight: 400;
+  font-size: 47px;
+}
+.design-tidal .experiment-state-note > p {
+  font: italic 21px/1.4 var(--heading);
+}
+.design-tidal .experiment-rankings {
+  background: var(--surface);
+}
+.design-tidal .experiment-rankings h2 {
+  font-weight: 400;
+  font-size: 21px;
+}
+.design-tidal .experiment-timeline {
+  background: var(--surface);
+  border-color: var(--line-color);
+}
+.design-tidal .experiment-play {
+  background: var(--accent);
+  color: var(--accent-ink) !important;
+}
+.design-tidal .experiment-color-key > div {
+  border-radius: 10px;
+}
+.design-tidal .chart-ridge-label {
+  font-size: calc(13px * var(--svg-unit, 1));
+}

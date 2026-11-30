@@ -1,0 +1,105 @@
+/* 04 — Cyanotype engineering */
+.design-blueprint .experiment-brand {
+  font: 500 16px var(--mono);
+  letter-spacing: 1px;
+}
+.design-blueprint .experiment-hero h1 {
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+.design-blueprint .experiment-hero-emblem {
+  border-radius: var(--radius-exp);
+  border-style: dashed;
+  transform: rotate(-7deg);
+  width: 170px;
+  height: 170px;
+}
+.design-blueprint .experiment-hero-emblem::after {
+  content: 'APPROVED FOR INSPECTION';
+  position: absolute;
+  bottom: 29px;
+  font: 9px var(--mono);
+  letter-spacing: 1px;
+}
+.design-blueprint .experiment-hero-emblem::before {
+  inset: 8px;
+  border-style: solid;
+  border-radius: var(--radius-exp);
+}
+.design-blueprint .experiment-hero-emblem > span {
+  font: 75px var(--mono);
+  font-style: normal;
+  letter-spacing: -6px;
+  opacity: 0.7;
+  margin-top: -17px;
+}
+.design-blueprint .experiment-hero-emblem > small {
+  display: none;
+}
+.design-blueprint .experiment-hero-copy > p {
+  font-size: 10px;
+  max-width: 455px;
+  line-height: 2;
+}
+.design-blueprint .experiment-metrics {
+  gap: 0;
+  border: 1px solid var(--line-color);
+  border-radius: var(--radius-exp);
+  overflow: hidden;
+}
+.design-blueprint .experiment-metric {
+  border: 0;
+  border-radius: 0;
+}
+.design-blueprint .experiment-metric + .experiment-metric {
+  border-left: 1px solid var(--line-color);
+}
+.design-blueprint .experiment-metric strong {
+  font: 500 42px var(--mono);
+  letter-spacing: -3px;
+}
+.design-blueprint .experiment-content {
+  grid-template-columns: 265px minmax(0, 1fr);
+  grid-template-areas: 'specimen chart' 'ranking chart';
+  gap: 18px;
+}
+.design-blueprint .experiment-chart-panel {
+  background: var(--surface);
+}
+.design-blueprint .experiment-chart-heading h2 {
+  font: 500 18px/1.3 var(--mono);
+}
+.design-blueprint .experiment-chart-stamp {
+  border-style: dashed;
+}
+.design-blueprint .experiment-specimen {
+  background: var(--surface-alt);
+}
+.design-blueprint .experiment-state-name h2 {
+  font: 500 16px var(--mono);
+}
+.design-blueprint .experiment-state-price strong {
+  font: 500 43px var(--mono);
+  letter-spacing: -3px;
+}
+.design-blueprint .experiment-state-name > span {
+  border-radius: var(--radius-exp);
+  font-family: var(--mono);
+  font-style: normal;
+  color: var(--accent);
+}
+.design-blueprint .experiment-state-note > p {
+  font: 11px/1.9 var(--mono);
+}
+.design-blueprint .experiment-timeline {
+  background: var(--surface);
+}
+.design-blueprint .experiment-play {
+  border-radius: var(--radius-exp);
+  background: var(--accent);
+  color: var(--accent-ink) !important;
+}
+.design-blueprint .experiment-rankings h2 {
+  font: 500 18px var(--mono);
+}

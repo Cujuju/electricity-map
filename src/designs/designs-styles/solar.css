@@ -1,0 +1,42 @@
+/* 01 — Botanical editorial */
+.design-solar .experiment-brand {
+  font-family: var(--heading);
+  font-style: italic;
+}
+.design-solar .experiment-hero h1 {
+  font-style: italic;
+}
+.design-solar .experiment-hero-emblem {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 0;
+  transform: rotate(-12deg);
+  box-shadow:
+    0 0 0 10px color-mix(in srgb, var(--accent) 14%, transparent),
+    0 0 0 21px color-mix(in srgb, var(--accent) 6%, transparent);
+}
+.design-solar .experiment-hero-emblem::before {
+  border-color: color-mix(in srgb, var(--accent-ink) 30%, transparent);
+}
+.design-solar .metric-national {
+  background: var(--surface-inverse);
+  color: var(--ink-inverse);
+  --muted-ink: var(--muted-inverse);
+  --line-color: var(--line-inverse);
+}
+.design-solar .experiment-specimen {
+  background: var(--surface-alt);
+}
+.design-solar .experiment-state-name > span {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.design-solar .experiment-rankings {
+  background: var(--surface-alt);
+}
+.design-solar .experiment-timeline {
+  background: var(--surface-alt);
+}
+.design-solar .chart-editorial {
+  font-size: 29px;
+}

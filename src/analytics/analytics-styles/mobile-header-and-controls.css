@@ -1,0 +1,101 @@
+@media (max-width: 700px) {
+  .design-switcher {
+    padding-bottom: 6px;
+    row-gap: 5px;
+  }
+  .data-workspace-nav {
+    order: 5;
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    margin-left: 0;
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid #d2d9c9;
+    padding-top: 5px;
+    justify-content: center;
+  }
+  .data-workspace-nav > button {
+    padding: 8px 16px;
+    flex: 1;
+    text-align: center;
+  }
+  .dashboard-inline-controls {
+    flex-basis: 100%;
+    margin: 5px 0;
+    padding: 6px 0;
+    border-left: 0;
+    border-right: 0;
+    border-top: 1px solid #d2d9c9;
+    border-bottom: 1px solid #d2d9c9;
+    gap: 8px;
+  }
+  .analysis-main {
+    padding: 0 17px;
+  }
+  .analysis-masthead {
+    height: 65px;
+    gap: 10px;
+  }
+  .analysis-brand {
+    letter-spacing: 0.3px;
+    gap: 7px;
+  }
+  .analysis-brand > svg {
+    width: 18px;
+  }
+  .analysis-masthead > span {
+    display: none;
+  }
+  .analysis-masthead > .lab-action {
+    margin-left: auto;
+    font-size: 9px;
+    padding: 8px;
+  }
+  .analysis-hero {
+    padding: 29px 0;
+    gap: 13px;
+    display: block;
+    position: relative;
+  }
+  /* Phones cannot fit every headline on one line; let it wrap. */
+  .analysis-hero h1 {
+    white-space: normal;
+    line-height: 1;
+    margin: 17px 0 18px;
+  }
+  .analysis-hero h1 em {
+    font-size: round(nearest, 1.09em, 1px);
+  }
+  .analysis-hero .lab-kicker {
+    font-size: 9px;
+    letter-spacing: 1px;
+    max-width: 245px;
+    display: block;
+    line-height: 1.7;
+  }
+  .analysis-hero p {
+    max-width: 290px;
+  }
+  .analysis-orbit {
+    display: none;
+  }
+  .lab-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 13px;
+    padding: 17px 0;
+    margin-bottom: 18px;
+  }
+  .lab-controls > label {
+    min-width: 0;
+  }
+  .lab-controls > .lab-grain,
+  .lab-presets,
+  .lab-range-note {
+    grid-column: 1 / -1;
+  }
+  .lab-controls select {
+    height: 38px;
+    padding: 9px 8px;
+  }
+}

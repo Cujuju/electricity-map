@@ -1,0 +1,118 @@
+/* 06 — Scientific cosmic glass */
+.design-cosmic .experiment-masthead {
+  height: 90px;
+}
+.design-cosmic .experiment-brand {
+  font: 600 15px var(--heading);
+  letter-spacing: 3px;
+}
+.design-cosmic .experiment-brand-icon {
+  display: grid;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  color: var(--accent);
+}
+.design-cosmic .experiment-brand-icon > svg {
+  width: 15px;
+}
+.design-cosmic .experiment-hero {
+  padding: 45px 0 36px;
+  position: relative;
+}
+.design-cosmic .experiment-hero h1 {
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.03;
+}
+.design-cosmic .experiment-hero-emblem {
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  box-shadow:
+    0 0 80px color-mix(in srgb, var(--accent) 14%, transparent),
+    inset 0 0 60px color-mix(in srgb, var(--accent) 8%, transparent);
+  transform: rotate(-15deg);
+  background: radial-gradient(
+    circle at 35% 30%,
+    color-mix(in srgb, var(--accent) 30%, transparent),
+    color-mix(in srgb, var(--surface) 70%, transparent) 70%
+  );
+}
+.design-cosmic .experiment-hero-emblem::before {
+  inset: -16px;
+  border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+  transform: scaleY(0.5) rotate(-35deg);
+  border-style: solid;
+}
+.design-cosmic .experiment-hero-emblem > span {
+  font: 500 85px var(--heading);
+  letter-spacing: -7px;
+  color: var(--accent);
+}
+.design-cosmic .experiment-toolbar {
+  border-color: var(--line-color);
+}
+.design-cosmic .experiment-metrics {
+  gap: 17px;
+}
+.design-cosmic .experiment-metric {
+  background: linear-gradient(
+    130deg,
+    color-mix(in srgb, var(--accent) 10%, var(--surface)),
+    var(--surface)
+  );
+  backdrop-filter: blur(10px);
+}
+.design-cosmic .experiment-metric strong {
+  font-size: 44px;
+}
+.design-cosmic .experiment-chart-panel {
+  background:
+    radial-gradient(
+      ellipse at 40% 50%,
+      color-mix(in srgb, var(--accent) 10%, transparent),
+      transparent 70%
+    ),
+    var(--surface);
+}
+.design-cosmic .experiment-chart-heading h2 {
+  font-size: 23px;
+}
+.design-cosmic .experiment-chart-stamp {
+  border-radius: 30px;
+}
+.design-cosmic .experiment-specimen {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--accent) 12%, var(--surface)),
+    var(--surface)
+  );
+}
+.design-cosmic .experiment-state-name > span {
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  font-style: normal;
+}
+.design-cosmic .experiment-state-name h2 {
+  font-size: 19px;
+}
+.design-cosmic .experiment-state-note > p {
+  font: 12px/1.8 var(--body);
+}
+.design-cosmic .experiment-rankings {
+  background: var(--surface-alt);
+}
+.design-cosmic .experiment-rankings h2 {
+  font-size: 19px;
+}
+.design-cosmic .experiment-play {
+  background: var(--accent);
+  color: var(--accent-ink) !important;
+}
+.design-cosmic .experiment-timeline {
+  background: var(--surface);
+}
+.design-cosmic .experiment-color-key > div {
+  border-radius: 10px;
+}

@@ -1,0 +1,56 @@
+@media (max-width: 390px) {
+  .workspace {
+    padding: 0 14px;
+  }
+  .sidebar {
+    padding: 14px;
+  }
+  .breadcrumb {
+    gap: 5px;
+  }
+  .share-button span {
+    display: none;
+  }
+  .page-heading h1 {
+    font-size: 33px;
+  }
+  .metric {
+    padding: 12px 10px;
+  }
+  .metric strong {
+    font-size: 23px;
+  }
+  .visualization-stage {
+    min-height: 300px;
+  }
+  .stage-annotation {
+    width: 140px;
+  }
+  .detail-panel {
+    column-gap: 16px;
+    padding: 18px 15px;
+  }
+  .state-monogram {
+    width: 30px;
+    height: 30px;
+    font-size: 17px;
+  }
+  .legend {
+    width: 125px;
+  }
+  .encoding-note {
+    max-width: 123px;
+  }
+  .visualization-tools {
+    gap: 5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

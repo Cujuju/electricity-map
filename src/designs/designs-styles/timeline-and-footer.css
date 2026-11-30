@@ -1,0 +1,163 @@
+.experiment-timeline {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 22px;
+  border: 1px solid var(--line-color);
+  border-radius: var(--radius-exp);
+  margin-top: 22px;
+}
+.experiment-play {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper) !important;
+  flex-shrink: 0;
+}
+.experiment-timeline-label {
+  min-width: 104px;
+}
+.experiment-timeline-label > span {
+  font: 9px var(--mono);
+  letter-spacing: 1px;
+  color: var(--muted-ink);
+}
+.experiment-timeline-label > strong {
+  display: block;
+  font: 12px var(--mono);
+  margin-top: 5px;
+}
+.experiment-timeline-track {
+  flex: 1;
+  margin: 8px 10px 0;
+}
+.experiment-timeline-track > input {
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(
+    to right,
+    var(--ink) var(--progress),
+    var(--line-color) var(--progress)
+  );
+  cursor: pointer;
+  margin: 0;
+}
+.experiment-timeline-track > input::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  background: var(--accent);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+}
+.experiment-timeline-track > input::-moz-range-thumb {
+  width: 9px;
+  height: 9px;
+  background: var(--accent);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+}
+.experiment-timeline-track > div {
+  display: flex;
+  justify-content: space-between;
+  font: 9px var(--mono);
+  color: var(--muted-ink);
+  margin-top: 11px;
+}
+.experiment-timeline-step {
+  display: flex;
+  gap: 4px;
+}
+.experiment-timeline-step > button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line-color);
+  border-radius: 3px;
+}
+.experiment-data-notes {
+  border-bottom: 1px solid var(--line-color);
+  margin-top: 12px;
+}
+.experiment-data-notes > summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  padding: 18px 0;
+  font: 9px var(--body);
+  list-style: none;
+  color: var(--muted-ink);
+}
+.experiment-data-notes > summary::-webkit-details-marker {
+  display: none;
+}
+.experiment-data-notes > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 25px;
+  padding-bottom: 20px;
+}
+.experiment-data-notes p {
+  font-size: 10px;
+  line-height: 1.8;
+  margin: 0;
+  color: var(--muted-ink);
+}
+.experiment-footer {
+  padding: 23px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  color: var(--muted-ink);
+  font: 9px var(--mono);
+  letter-spacing: 0.6px;
+}
+.experiment-footer > span,
+.experiment-footer > a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.experiment-footer > p {
+  margin: 0;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.experiment-notice {
+  font-size: 12px;
+  padding: 12px;
+  border: 1px solid var(--line-color);
+}
+.experiment-loading {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.experiment-loading h1 {
+  font: 48px var(--heading);
+}
+.experiment-loading p {
+  font-size: 13px;
+  max-width: 400px;
+  line-height: 1.8;
+}
+.experiment-loading button {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 12px;
+  border: 1px solid var(--ink);
+  padding: 12px 18px;
+}

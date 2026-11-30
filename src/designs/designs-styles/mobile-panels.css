@@ -1,0 +1,228 @@
+@media (max-width: 700px) {
+  .experiment-content,
+  .design-blueprint .experiment-content,
+  .design-thermal .experiment-content,
+  .design-analog .experiment-content,
+  .design-press .experiment-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas: 'chart' 'specimen' 'ranking';
+    gap: 17px;
+  }
+  .experiment-chart-heading {
+    padding: 21px 18px 0;
+    gap: 10px;
+  }
+  .experiment-section-label {
+    letter-spacing: 1px;
+  }
+  .experiment-chart-heading h2 {
+    font-size: 21px;
+    max-width: 220px;
+    margin: 9px 0 7px;
+  }
+  .experiment-chart-heading p {
+    font-size: 9px;
+    line-height: 1.6;
+    max-width: 205px;
+  }
+  .experiment-chart-stamp {
+    padding: 8px 7px;
+    font-size: 9px;
+  }
+  .experiment-chart-stamp small {
+    font-size: 9px;
+  }
+  .design-chart {
+    min-height: 290px;
+    flex: none;
+    margin: 15px 0 7px;
+  }
+  .experiment-chart-caption {
+    padding: 0 18px 20px;
+    gap: 15px;
+    align-items: flex-start;
+  }
+  .experiment-color-key {
+    width: 93px;
+  }
+  .experiment-color-key > span {
+    letter-spacing: 0.5px;
+  }
+  .experiment-color-key > div {
+    height: 4px;
+    margin-top: 7px;
+  }
+  .experiment-chart-caption > p {
+    font-size: 9px;
+    line-height: 1.7;
+    max-width: 210px;
+  }
+  .experiment-specimen {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+    row-gap: 0;
+    padding: 21px 19px;
+  }
+  .experiment-specimen-top {
+    grid-column: 1/-1;
+    margin-bottom: 17px;
+  }
+  .experiment-state-name {
+    grid-column: 1;
+    grid-row: 2;
+    gap: 8px;
+  }
+  .experiment-state-name h2 {
+    font-size: 20px;
+  }
+  .experiment-state-name p {
+    line-height: 1.6;
+  }
+  .experiment-state-name > span {
+    width: 31px;
+    height: 31px;
+    font-size: 16px;
+  }
+  .experiment-state-price {
+    grid-column: 1;
+    grid-row: 3;
+    margin: 17px 0 8px;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .experiment-state-price strong {
+    font-size: 42px;
+  }
+  .experiment-comparison {
+    grid-column: 1;
+    grid-row: 4;
+  }
+  .experiment-state-facts {
+    grid-column: 2;
+    grid-row: 2/5;
+    margin: 4px 0;
+    align-self: start;
+    gap: 16px;
+  }
+  .experiment-state-facts > div {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .experiment-state-note {
+    grid-column: 1/-1;
+    grid-row: 5;
+    margin-top: 21px;
+    padding-top: 17px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px 20px;
+    align-items: center;
+  }
+  .experiment-state-note > .experiment-section-label {
+    grid-column: 1;
+  }
+  .experiment-state-note > p {
+    grid-column: 1;
+    grid-row: 2/4;
+    font-size: 17px;
+    line-height: 1.5;
+    margin: 0;
+  }
+  .experiment-mini-history {
+    grid-column: 2;
+    grid-row: 1/3;
+    height: 55px;
+    gap: 2px;
+  }
+  .experiment-mini-years {
+    grid-column: 2;
+    grid-row: 3;
+    margin: 0;
+  }
+  .experiment-rankings {
+    padding: 20px;
+  }
+  .experiment-rankings h2 {
+    font-size: 22px;
+    margin: 8px 0 13px;
+  }
+  .experiment-ranking-row {
+    padding: 10px 0;
+    gap: 12px;
+  }
+  .experiment-ranking-row > span:first-child {
+    width: 16px;
+  }
+  .experiment-ranking-row > b {
+    width: 25px;
+  }
+  .experiment-ranking-row > strong {
+    min-width: 52px;
+  }
+  .experiment-rankings > p {
+    line-height: 1.8;
+    margin-top: 14px;
+  }
+  .experiment-timeline {
+    padding: 17px 15px;
+    gap: 13px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+  }
+  .experiment-play {
+    width: 35px;
+    height: 35px;
+  }
+  .experiment-play > svg {
+    width: 15px;
+  }
+  .experiment-timeline-label {
+    min-width: 105px;
+  }
+  .experiment-timeline-label > strong {
+    margin-top: 6px;
+  }
+  .experiment-timeline-step {
+    margin-left: auto;
+  }
+  .experiment-timeline-step > button {
+    width: 25px;
+    height: 25px;
+  }
+  .experiment-timeline-track {
+    order: 4;
+    flex-basis: 100%;
+    margin: 8px 0 0;
+  }
+  .experiment-data-notes {
+    margin-top: 10px;
+  }
+  .experiment-data-notes > summary {
+    padding: 17px 0;
+    gap: 12px;
+  }
+  .experiment-data-notes > div {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .experiment-data-notes p {
+    line-height: 1.8;
+  }
+  .experiment-footer {
+    padding: 20px 0 24px;
+    line-height: 1.7;
+    gap: 15px;
+  }
+  .experiment-footer > p {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .experiment-footer > a {
+    margin-right: auto;
+  }
+  .experiment-masthead-actions a {
+    display: none;
+  }
+}
