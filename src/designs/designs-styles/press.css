@@ -1,0 +1,167 @@
+/* 10 — Financial press */
+.design-press .experiment-main {
+  padding: 0 46px;
+}
+.design-press .experiment-masthead {
+  height: 112px;
+  position: relative;
+  justify-content: center;
+  border-bottom: 4px double var(--ink);
+  padding-bottom: 10px;
+}
+.design-press .experiment-brand {
+  font: 50px var(--heading);
+  letter-spacing: -2px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.design-press .experiment-edition {
+  margin-left: 0;
+  margin-right: auto;
+  max-width: 115px;
+  font-size: 9px;
+  line-height: 1.7;
+}
+.design-press .experiment-masthead-actions {
+  margin-left: auto;
+  gap: 15px;
+}
+.design-press .experiment-hero {
+  padding: 35px 0 30px;
+  align-items: flex-end;
+}
+.design-press .experiment-hero h1 {
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+.design-press .experiment-hero-copy > p {
+  font-size: 13px;
+  max-width: 520px;
+  line-height: 1.7;
+}
+.design-press .experiment-hero-emblem {
+  border-radius: var(--radius-exp);
+  border: 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  width: 160px;
+  height: 170px;
+  margin-bottom: 5px;
+}
+.design-press .experiment-hero-emblem::before {
+  display: none;
+}
+.design-press .experiment-hero-emblem > span {
+  font: italic 92px var(--heading);
+  margin: 0;
+  letter-spacing: -6px;
+}
+.design-press .experiment-hero-emblem > small {
+  font-size: 9px;
+  letter-spacing: 0;
+}
+.design-press .experiment-toolbar {
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding: 11px 0;
+  margin-bottom: 0;
+}
+.design-press .experiment-metrics {
+  gap: 0;
+  border-bottom: 3px double var(--ink);
+  margin-bottom: 24px;
+}
+.design-press .experiment-metric {
+  border: 0;
+  border-radius: 0;
+  padding: 23px 22px;
+}
+.design-press .experiment-metric:first-child {
+  padding-left: 0;
+}
+.design-press .experiment-metric + .experiment-metric {
+  border-left: 1px solid var(--line-color);
+}
+.design-press .experiment-metric strong {
+  font: 400 51px var(--heading);
+  letter-spacing: -1px;
+}
+.design-press .experiment-content {
+  grid-template-columns: minmax(0, 1fr) 265px;
+  gap: 24px;
+}
+.design-press .experiment-chart-panel {
+  border: 0;
+  border-right: 1px solid var(--line-color);
+  padding-right: 23px;
+}
+.design-press .experiment-chart-heading {
+  padding: 0 0 0;
+  align-items: flex-start;
+}
+.design-press .experiment-chart-heading h2 {
+  font-size: 31px;
+  letter-spacing: -0.5px;
+}
+.design-press .experiment-chart-stamp {
+  border: 0;
+  border-left: 1px solid var(--line-color);
+  font-size: 9px;
+  padding-right: 0;
+}
+.design-press .experiment-chart-caption {
+  padding: 0 0 19px;
+}
+.design-press .experiment-chart-caption > p {
+  font-size: 10px;
+}
+.design-press .experiment-specimen {
+  border: 0;
+  border-top: 3px double var(--ink);
+  padding: 18px 20px;
+}
+.design-press .experiment-state-name > span {
+  border: 0;
+  font: italic 38px var(--heading);
+  width: auto;
+  margin-right: 7px;
+  color: var(--accent);
+}
+.design-press .experiment-state-name h2 {
+  font-size: 28px;
+}
+.design-press .experiment-state-price strong {
+  font: 400 65px var(--heading);
+  letter-spacing: -2px;
+}
+.design-press .experiment-state-note > p {
+  font: 16px/1.5 var(--body);
+}
+.design-press .experiment-rankings {
+  border: 0;
+  border-top: 1px solid var(--ink);
+  padding: 18px 20px;
+}
+.design-press .experiment-rankings h2 {
+  font-size: 27px;
+}
+.design-press .experiment-timeline {
+  border: 0;
+  border-top: 3px double var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding: 20px 0;
+}
+.design-press .experiment-play {
+  border-radius: var(--radius-exp);
+  background: var(--accent);
+  color: var(--accent-ink) !important;
+}
+.design-press .experiment-footer {
+  border-top: 2px solid var(--ink);
+  margin-top: 6px;
+}
+.design-press .experiment-state-facts > div {
+  font-size: 10px;
+}

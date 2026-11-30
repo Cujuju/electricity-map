@@ -1,0 +1,158 @@
+.design-gallery {
+  background: #f1f0e8;
+  color: #242b24;
+  border: 1px solid #b4baa9;
+  width: min(1120px, calc(100% - 32px));
+  max-width: none;
+  max-height: 89vh;
+  padding: 31px;
+  border-radius: 10px;
+  color-scheme: light;
+  box-shadow: 0 40px 140px #0008;
+}
+.design-gallery::backdrop {
+  background: #101a16c9;
+  backdrop-filter: blur(9px);
+}
+.gallery-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 0 25px;
+}
+.gallery-heading > div > span {
+  font: 9px var(--mono);
+  letter-spacing: 1.4px;
+  color: #69745e;
+}
+.gallery-heading h2 {
+  font:
+    43px/0.98 'Instrument Serif',
+    Georgia,
+    serif;
+  letter-spacing: -1px;
+  margin: 18px 0 0;
+}
+.gallery-heading h2 em {
+  color: #64843e;
+}
+.gallery-close {
+  align-self: flex-start;
+  color: #4c5d43;
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+.design-card {
+  text-align: left;
+  background: #e7e7dd;
+  border: 1px solid #c0c8b6;
+  border-radius: 5px;
+  overflow: hidden;
+  padding: 0;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+  color: #253322;
+}
+.design-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 14px #23372219;
+}
+.design-card[aria-pressed='true'] {
+  outline: 2px solid #60893b;
+  outline-offset: 3px;
+}
+.design-card-art {
+  background: var(--card-bg);
+  color: var(--card-accent);
+  height: 148px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+.design-card-art > svg {
+  width: 100%;
+  height: 100px;
+}
+.preview-word {
+  position: absolute;
+  top: 13px;
+  left: 14px;
+  font:
+    40px/1 'Bebas Neue',
+    sans-serif;
+  color: var(--card-ink);
+  letter-spacing: -1px;
+}
+.preview-petals > svg {
+  transform: rotate(-30deg);
+}
+.preview-signal > svg {
+  transform: scaleY(0.65);
+}
+.preview-signal .preview-word {
+  font-family: var(--mono);
+  font-size: 31px;
+}
+.preview-calendar .preview-word {
+  font-family: var(--serif);
+  font-size: 49px;
+}
+.preview-lollipops .preview-word {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+}
+.preview-city {
+  background-image:
+    linear-gradient(#c74acc22 1px, transparent 1px),
+    linear-gradient(90deg, #c74acc22 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+.preview-circuit {
+  background-image:
+    linear-gradient(#a9d9fa22 1px, transparent 1px),
+    linear-gradient(90deg, #a9d9fa22 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+.design-card-caption {
+  padding: 13px 11px;
+}
+.design-card-caption > span {
+  font: 9px var(--mono);
+  color: #7d886f;
+}
+.design-card-caption strong {
+  display: block;
+  font-size: 11px;
+  margin-top: 6px;
+}
+.design-card-caption small {
+  display: block;
+  font: 9px/1.5 var(--mono);
+  letter-spacing: 0.5px;
+  margin-top: 6px;
+  color: #6e7a62;
+}
+.original-design {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-top: 1px solid #ccd2bf;
+  width: 100%;
+  margin-top: 25px;
+  padding: 22px 0 0;
+  font-size: 11px;
+  color: #485d38;
+}
+html[data-dashboard='original'] .sidebar {
+  top: 52px;
+  height: calc(100vh - 52px);
+}
+html[data-dashboard='original'] .app-shell {
+  min-height: calc(100vh - 52px);
+}

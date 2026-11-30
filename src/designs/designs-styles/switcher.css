@@ -1,0 +1,220 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@400;500;600;700;800&family=DotGothic16&family=Fraunces:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.design-switcher {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 25px;
+  background: #f1f0eb;
+  color: #292b2a;
+  border-bottom: 1px solid #cbcfc8;
+  font-family: 'DM Sans', sans-serif;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  color-scheme: light;
+}
+.dashboard-inline-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 8px 0 6px;
+  padding: 0 12px 0 10px;
+  border-left: 1px solid #ccd2c7;
+  border-right: 1px solid #ccd2c7;
+  min-width: 0;
+  max-width: 100%;
+}
+.design-lab-button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font: 10px var(--mono);
+  letter-spacing: 1px;
+  color: #333b32;
+  padding: 6px 0;
+}
+.design-lab-button b {
+  font-size: 9px;
+  background: #273c30;
+  color: #f5ffdf;
+  padding: 3px 5px;
+  border-radius: 3px;
+  letter-spacing: 0;
+}
+.design-current {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 16px;
+  border-left: 1px solid #ccd2c7;
+}
+.design-current > span {
+  font: 9px var(--mono);
+  color: #76816f;
+}
+.design-current select {
+  border: 0;
+  background: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: #273c30;
+  width: clamp(130px, 18vw, 202px);
+  cursor: pointer;
+}
+.design-step {
+  display: flex;
+  gap: 3px;
+}
+.design-step button {
+  width: 25px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #d0d5c9;
+  border-radius: 3px;
+  color: #34452f;
+}
+.design-step button:hover {
+  background: #dce5d0;
+}
+.theme-picker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+.theme-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 9px;
+  border-radius: 5px;
+  border: 1px solid #c8cec2;
+  background: #f8f7f2;
+  color: #273c30;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.theme-trigger:hover {
+  background: #eef0e7;
+  border-color: #b4bdb0;
+}
+.theme-trigger[aria-expanded='true'] {
+  background: #e7ecdd;
+  border-color: #9bb18a;
+}
+.theme-tri-chip {
+  display: inline-flex;
+  width: 24px;
+  height: 14px;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid rgba(25, 35, 28, 0.22);
+  flex: none;
+}
+.theme-tri-chip i {
+  flex: 1;
+  display: block;
+}
+.theme-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 380px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 72px);
+  overflow-y: auto;
+  background: #f7f6f0;
+  border: 1px solid #c3c8bc;
+  border-radius: 8px;
+  padding: 12px;
+  box-shadow: 0 12px 32px rgba(24, 34, 26, 0.16);
+  z-index: 80;
+}
+.theme-popover-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  padding: 0 2px;
+}
+.theme-popover-head span {
+  font: 10px var(--mono);
+  letter-spacing: 0.08em;
+  color: #626d5f;
+  text-transform: uppercase;
+}
+.theme-popover-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.theme-option {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 8px;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  background: transparent;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #243026;
+  text-align: left;
+  cursor: pointer;
+}
+.theme-option:hover {
+  background: #eceee4;
+}
+.theme-option[aria-selected='true'] {
+  background: #e6ebd9;
+  border-color: #9cb287;
+  font-weight: 600;
+}
+.theme-option small {
+  margin-left: auto;
+  font: 9px var(--mono);
+  color: #778274;
+  text-transform: uppercase;
+}
+.design-switcher-end {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.design-lab-note {
+  font: 9px var(--mono);
+  letter-spacing: 1px;
+  color: #7b8274;
+  margin-left: 12px;
+}
+.design-browse {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+  font-size: 10px;
+  font-weight: 500;
+  color: #2e442c;
+  white-space: nowrap;
+}
+.design-browse + .design-switcher-end {
+  margin-left: 0;
+}

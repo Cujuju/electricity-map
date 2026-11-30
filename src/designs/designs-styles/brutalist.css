@@ -1,0 +1,155 @@
+/* 02 — Radical Swiss */
+.design-brutalist .experiment-main {
+  padding: 0 38px;
+}
+.design-brutalist .experiment-masthead {
+  border-bottom: 3px solid var(--ink);
+}
+.design-brutalist .experiment-brand {
+  font-size: 22px;
+  letter-spacing: -1px;
+}
+.design-brutalist .experiment-hero {
+  border-bottom: 0;
+}
+.design-brutalist .experiment-hero h1 {
+  line-height: 0.85;
+  letter-spacing: -0.02em;
+  margin: 25px 0 22px;
+}
+.design-brutalist .experiment-hero-emblem {
+  border: 3px solid var(--ink);
+  border-radius: var(--radius-exp);
+  background: var(--accent);
+  color: var(--accent-ink);
+  width: 230px;
+  height: 225px;
+  transform: rotate(4deg);
+}
+.design-brutalist .experiment-hero-emblem::before {
+  display: none;
+}
+.design-brutalist .experiment-hero-emblem > span {
+  font: 180px/0.8 var(--heading);
+  font-style: normal;
+  margin: 0;
+  letter-spacing: -2px;
+}
+.design-brutalist .experiment-hero-copy > p {
+  font-size: 13px;
+  line-height: 1.6;
+  max-width: 475px;
+}
+.design-brutalist .experiment-toolbar {
+  border-top: 3px solid var(--ink);
+  border-bottom: 3px solid var(--ink);
+}
+.design-brutalist .experiment-metrics {
+  gap: 0;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-exp);
+  overflow: hidden;
+  margin-bottom: 22px;
+}
+.design-brutalist .experiment-metric {
+  border: 0;
+  border-radius: 0;
+  padding: 18px 25px;
+}
+.design-brutalist .experiment-metric + .experiment-metric {
+  border-left: 2px solid var(--ink);
+}
+.design-brutalist .experiment-metric strong {
+  font-size: 68px;
+  letter-spacing: -1px;
+}
+.design-brutalist .metric-national {
+  background: var(--accent);
+  color: var(--accent-ink);
+  --muted-ink: color-mix(in srgb, var(--accent-ink) 72%, transparent);
+}
+.design-brutalist .experiment-metric > div > span {
+  max-width: 140px;
+}
+.design-brutalist .experiment-content {
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas: 'chart chart' 'specimen ranking';
+  gap: 0;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-exp);
+  overflow: hidden;
+}
+.design-brutalist .experiment-chart-panel {
+  border: 0;
+  border-radius: 0;
+  border-bottom: 2px solid var(--ink);
+}
+.design-brutalist .experiment-chart-heading h2 {
+  font-size: 32px;
+}
+.design-brutalist .design-chart {
+  min-height: 400px;
+  max-height: 490px;
+}
+.design-brutalist .experiment-specimen {
+  border: 0;
+  border-radius: 0;
+  border-right: 2px solid var(--ink);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 30px;
+}
+.design-brutalist .experiment-specimen-top {
+  grid-column: 1/-1;
+  margin: 0;
+}
+.design-brutalist .experiment-state-name {
+  grid-column: 1;
+}
+.design-brutalist .experiment-state-price {
+  grid-column: 1;
+  margin: 0;
+}
+.design-brutalist .experiment-state-price strong {
+  font-size: 74px;
+}
+.design-brutalist .experiment-comparison {
+  grid-column: 1;
+}
+.design-brutalist .experiment-state-facts {
+  grid-column: 2;
+  grid-row: 2/4;
+  margin: 5px 0;
+}
+.design-brutalist .experiment-state-note {
+  grid-column: 2;
+  grid-row: 4/6;
+}
+.design-brutalist .experiment-rankings {
+  border: 0;
+  border-radius: 0;
+  background: var(--surface-inverse);
+  color: var(--ink-inverse);
+  --line-color: var(--line-inverse);
+  --muted-ink: var(--muted-inverse);
+}
+.design-brutalist .experiment-ranking-row {
+  padding: 8px 0;
+}
+.design-brutalist .experiment-timeline {
+  border: 2px solid var(--ink);
+  background: var(--accent);
+  color: var(--accent-ink);
+  --ink: var(--accent-ink);
+  --muted-ink: color-mix(in srgb, var(--accent-ink) 72%, transparent);
+  --line-color: color-mix(in srgb, var(--accent-ink) 35%, transparent);
+}
+.design-brutalist .experiment-play {
+  border-radius: var(--radius-exp);
+}
+.design-brutalist .experiment-section-label {
+  letter-spacing: 1px;
+}
+.design-brutalist .experiment-state-name h2 {
+  font-size: 28px;
+}

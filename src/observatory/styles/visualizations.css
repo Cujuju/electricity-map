@@ -1,0 +1,218 @@
+.exploration-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 18px;
+}
+.visualization-panel {
+  background:
+    radial-gradient(
+      ellipse at 50% 40%,
+      color-mix(in srgb, var(--accent) 6%, transparent) 0%,
+      transparent 60%
+    ),
+    var(--surface);
+  border: 1px solid var(--line-color);
+  border-radius: var(--radius-exp);
+  overflow: hidden;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.visualization-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 17px 19px;
+  z-index: 1;
+}
+.visualization-header > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.visualization-header .eyebrow {
+  font-size: 9px;
+  letter-spacing: 1.3px;
+}
+.panel-number {
+  font: 9px var(--mono);
+  color: var(--ink);
+  border: 1px solid var(--line-color);
+  padding: 4px 5px;
+  border-radius: 2px;
+}
+.visualization-tools {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.quarter-badge {
+  font: 9px var(--mono);
+  color: var(--muted-ink);
+}
+.relief-button {
+  border: 1px solid var(--line-color);
+  color: var(--ink);
+  font-size: 9px;
+  padding: 5px 8px;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  border-radius: var(--radius-exp);
+}
+.relief-button:hover {
+  background: var(--surface-alt);
+}
+.visualization-stage {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-height: 385px;
+}
+.atlas-svg,
+.orbit-svg,
+.spiral-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+.atlas-svg {
+  margin-top: -22px;
+}
+.map-side {
+  filter: brightness(0.48);
+  pointer-events: none;
+}
+.state-face {
+  cursor: pointer;
+  transition:
+    fill 0.3s,
+    stroke 0.15s,
+    transform 0.5s;
+}
+.state-face:hover {
+  filter: brightness(1.14);
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.state-label {
+  font: calc(10px * var(--svg-unit, 1)) var(--mono);
+  fill: var(--ink);
+  pointer-events: none;
+  font-weight: 500;
+}
+.map-coordinates {
+  font: calc(9px * var(--svg-unit, 1)) var(--mono);
+  letter-spacing: 1px;
+  fill: var(--muted-ink);
+}
+.map-coordinates path {
+  stroke: var(--muted-ink);
+  stroke-width: 0.8;
+}
+.map-inset-label {
+  font: calc(9px * var(--svg-unit, 1)) var(--mono);
+  letter-spacing: 0.7px;
+  fill: var(--muted-ink);
+}
+.state-tile.is-selected .state-label {
+  font-weight: 700;
+}
+/* Labels that would overlap a kept label (svgUnit.ts); values stay in titles and readouts. */
+svg[data-label-cull] text[data-culled] {
+  visibility: hidden;
+}
+.stage-annotation {
+  position: absolute;
+  left: 23px;
+  top: 5px;
+  width: 200px;
+  display: flex;
+  gap: 9px;
+  pointer-events: none;
+}
+.annotation-cross {
+  color: var(--lab-em-color, var(--accent));
+  font: 15px var(--mono);
+}
+.stage-annotation p {
+  font-size: 10px;
+  line-height: 1.7;
+  color: var(--muted-ink);
+  margin: 2px 0;
+}
+.hover-readout {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--paper);
+  border: 1px solid var(--line-color);
+  border-radius: var(--radius-exp);
+  box-shadow: 0 8px 30px #0004;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 11px;
+  padding: 12px 15px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 3;
+}
+.hover-readout > span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.hover-readout strong {
+  margin-left: 10px;
+  color: var(--ink);
+  font: 13px var(--mono);
+}
+.hover-readout small {
+  font: 9px var(--mono);
+  color: var(--muted-ink);
+  margin-left: 5px;
+}
+.visualization-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  align-items: center;
+  padding: 7px 22px 18px;
+  margin-top: auto;
+}
+.legend {
+  width: 178px;
+  flex-shrink: 0;
+}
+.legend-label {
+  font: 9px var(--mono);
+  letter-spacing: 1px;
+  color: var(--muted-ink);
+  margin-bottom: 8px;
+}
+.legend-gradient {
+  height: 5px;
+  background: linear-gradient(90deg, #79ccb6, #c8ec88, #e6eb67, #e5b354, #e68150, #ec665d);
+  border-radius: 2px;
+}
+.legend-ticks {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 5px;
+  font: 9px var(--mono);
+  color: var(--muted-ink);
+}
+.encoding-note {
+  font: 9px/1.6 var(--mono);
+  text-align: right;
+  color: var(--muted-ink);
+}
+.encoding-note small {
+  font: 9px var(--body);
+  color: var(--muted-ink);
+}

@@ -1,0 +1,101 @@
+/* 03 — Neon city */
+.design-arcade .experiment-brand {
+  font-size: 18px;
+  color: var(--accent);
+  text-shadow: 3px 3px color-mix(in srgb, var(--secondary-signal) 50%, transparent);
+}
+.design-arcade .experiment-masthead {
+  border-bottom: 1px solid var(--line-color);
+}
+.design-arcade .experiment-hero h1 {
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: -0.05em;
+  text-shadow: 3px 3px color-mix(in srgb, var(--secondary-signal) 45%, transparent);
+  transform: skewX(-6deg);
+}
+.design-arcade .experiment-hero-emblem {
+  border: 1px solid var(--secondary-signal);
+  border-radius: max(var(--radius-exp), 14px);
+  transform: rotate(8deg);
+  color: var(--secondary-signal);
+  box-shadow:
+    8px 8px color-mix(in srgb, var(--secondary-signal) 22%, transparent),
+    inset 0 0 30px color-mix(in srgb, var(--secondary-signal) 8%, transparent);
+}
+.design-arcade .experiment-hero-emblem::before {
+  border-color: color-mix(in srgb, var(--secondary-signal) 45%, transparent);
+  border-radius: max(var(--radius-exp), 8px);
+}
+.design-arcade .experiment-hero-emblem > span {
+  font: 96px var(--heading);
+  margin: 0;
+  letter-spacing: -8px;
+}
+.design-arcade .experiment-metrics {
+  gap: 17px;
+}
+.design-arcade .experiment-metric {
+  background: var(--surface-alt);
+  border-bottom: 3px solid var(--secondary-signal);
+}
+.design-arcade .metric-national {
+  border-bottom-color: var(--accent);
+}
+.design-arcade .experiment-metric strong {
+  font-size: 39px;
+}
+.design-arcade .experiment-chart-panel {
+  background:
+    radial-gradient(
+      ellipse at 50% 80%,
+      color-mix(in srgb, var(--secondary-signal) 14%, transparent),
+      transparent
+    ),
+    var(--surface);
+  border: 1px solid var(--line-color);
+  box-shadow: inset 0 0 70px color-mix(in srgb, var(--secondary-signal) 5%, transparent);
+}
+.design-arcade .chart-city .design-state-mark:hover .data-mark,
+.design-arcade .chart-city .design-state-mark.is-picked .data-mark {
+  stroke-width: 1.2;
+}
+.design-arcade .experiment-chart-heading h2 {
+  font-size: 20px;
+  letter-spacing: 0;
+}
+.design-arcade .experiment-specimen {
+  background: var(--surface-alt);
+  border: 1px solid var(--line-color);
+  box-shadow: 5px 5px color-mix(in srgb, var(--secondary-signal) 14%, transparent);
+}
+.design-arcade .experiment-state-name > span {
+  border-radius: var(--radius-exp);
+  border-color: var(--secondary-signal);
+  color: var(--accent);
+  font-size: 19px;
+}
+.design-arcade .experiment-state-price strong {
+  font-size: 43px;
+  color: var(--accent);
+}
+.design-arcade .experiment-state-note > p {
+  font: 12px/1.7 var(--mono);
+}
+.design-arcade .experiment-rankings {
+  background: var(--surface);
+  border-color: var(--line-color);
+}
+.design-arcade .experiment-timeline {
+  background: var(--surface-alt);
+  border-color: var(--line-color);
+  box-shadow: 0 6px color-mix(in srgb, var(--secondary-signal) 14%, transparent);
+}
+.design-arcade .experiment-play {
+  background: var(--accent);
+  color: var(--accent-ink) !important;
+  border-radius: var(--radius-exp);
+}
+.design-arcade .experiment-snapshot > span {
+  background: var(--accent);
+}

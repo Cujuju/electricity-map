@@ -1,0 +1,98 @@
+/* 05 — Thermal poster */
+.design-thermal .experiment-brand {
+  font-weight: 700;
+  letter-spacing: -1px;
+  font-size: 23px;
+}
+.design-thermal .experiment-hero h1 {
+  line-height: 0.85;
+  letter-spacing: -0.01em;
+}
+.design-thermal .experiment-hero-emblem {
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  width: 180px;
+  height: 180px;
+  transform: rotate(-14deg);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.design-thermal .experiment-hero-emblem > span {
+  font-style: normal;
+  font-size: 125px;
+  letter-spacing: -3px;
+  margin-left: 0;
+}
+.design-thermal .experiment-metrics {
+  gap: 0;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-exp);
+  overflow: hidden;
+}
+.design-thermal .experiment-metric {
+  border: 0;
+  border-radius: 0;
+}
+.design-thermal .experiment-metric + .experiment-metric {
+  border-left: 1px solid var(--ink);
+}
+.design-thermal .metric-national {
+  background: var(--surface-inverse);
+  color: var(--ink-inverse);
+  --muted-ink: var(--muted-inverse);
+  --line-color: var(--line-inverse);
+}
+.design-thermal .experiment-metric strong {
+  font-size: 63px;
+  letter-spacing: 0;
+}
+.design-thermal .experiment-content {
+  grid-template-columns: 270px minmax(0, 1fr);
+  grid-template-areas: 'specimen chart' 'ranking chart';
+  gap: 17px;
+}
+.design-thermal .experiment-chart-panel {
+  background: var(--surface);
+  border: 1px solid var(--ink);
+}
+.design-thermal .experiment-chart-heading h2 {
+  font-size: 31px;
+  letter-spacing: 0;
+}
+.design-thermal .chart-thermal {
+  min-height: 420px;
+}
+.design-thermal .experiment-specimen {
+  background: var(--surface-alt);
+  border: 1px solid var(--ink);
+}
+.design-thermal .experiment-rankings {
+  background: var(--surface-inverse);
+  color: var(--ink-inverse);
+  --line-color: var(--line-inverse);
+  --muted-ink: var(--muted-inverse);
+  border-color: var(--line-inverse);
+}
+.design-thermal .experiment-rankings h2 {
+  font-size: 25px;
+}
+.design-thermal .experiment-state-name h2 {
+  font-size: 26px;
+  letter-spacing: 0;
+}
+.design-thermal .experiment-state-price strong {
+  font-size: 65px;
+  letter-spacing: 0;
+}
+.design-thermal .experiment-state-note > p {
+  font: 20px/1.2 var(--heading);
+  letter-spacing: 0.4px;
+}
+.design-thermal .experiment-timeline {
+  background: var(--surface);
+  border: 1px solid var(--ink);
+}
+.design-thermal .experiment-play {
+  background: var(--ink);
+  color: var(--paper) !important;
+}

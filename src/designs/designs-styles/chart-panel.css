@@ -1,0 +1,222 @@
+.experiment-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  grid-template-areas: 'chart specimen' 'chart ranking';
+  gap: 20px;
+  align-items: stretch;
+}
+.experiment-chart-panel {
+  grid-area: chart;
+  border: 1px solid var(--line-color);
+  border-radius: var(--radius-exp);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+.experiment-chart-heading {
+  padding: 25px 26px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+.experiment-section-label {
+  font: 9px var(--mono);
+  letter-spacing: 1.4px;
+  color: var(--muted-ink);
+}
+.experiment-chart-heading h2 {
+  font: 500 24px/1.15 var(--heading);
+  letter-spacing: -0.6px;
+  margin: 9px 0 8px;
+}
+.experiment-chart-heading p {
+  font-size: 10px;
+  color: var(--muted-ink);
+  margin: 0;
+  line-height: 1.6;
+}
+.experiment-chart-stamp {
+  font: 9px var(--mono);
+  white-space: nowrap;
+  border: 1px solid var(--line-color);
+  padding: 10px 11px;
+  text-align: center;
+  align-self: flex-start;
+}
+.experiment-chart-stamp small {
+  display: block;
+  font: 9px var(--body);
+  color: var(--muted-ink);
+  margin-top: 6px;
+}
+.design-chart {
+  width: 100%;
+  display: block;
+  flex: 1;
+  min-height: 360px;
+  margin: 10px 0;
+  color: var(--ink);
+  overflow: visible;
+}
+.design-state-mark,
+.design-quarter-mark {
+  cursor: pointer;
+}
+.design-state-mark .data-mark {
+  transition:
+    filter 0.15s,
+    stroke-width 0.15s;
+}
+.design-state-mark:hover .data-mark,
+.design-quarter-mark:hover .data-mark {
+  filter: brightness(1.1);
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+.design-state-mark.is-picked .data-mark {
+  stroke: var(--ink);
+  stroke-width: 2.8;
+}
+.chart-state-label,
+.chart-axis {
+  font: calc(10px * var(--svg-unit, 1)) var(--mono);
+  fill: var(--ink);
+  pointer-events: none;
+}
+.chart-micro {
+  font: calc(10px * var(--svg-unit, 1)) var(--mono);
+  fill: var(--ink);
+  letter-spacing: 1px;
+  pointer-events: none;
+}
+.chart-center-number {
+  font: 500 calc(45px * var(--svg-unit, 1)) var(--heading);
+  fill: var(--ink);
+  letter-spacing: -2px;
+  pointer-events: none;
+}
+.chart-editorial {
+  font: italic 23px var(--heading);
+  fill: var(--ink);
+  pointer-events: none;
+}
+.chart-big-annotation {
+  font: 600 calc(23px * var(--svg-unit, 1)) var(--heading);
+  fill: var(--ink);
+  pointer-events: none;
+}
+.chart-bar-label {
+  font: calc(10px * var(--svg-unit, 1)) var(--mono);
+  fill: var(--ink);
+  pointer-events: none;
+}
+/* Solar and Brutalist draw larger charts; these keep their labels at the previous on-screen size. */
+.design-solar .chart-state-label,
+.design-solar .chart-micro {
+  font-size: calc(13px * var(--svg-unit, 1));
+}
+.design-solar .chart-center-number {
+  font-size: calc(56px * var(--svg-unit, 1));
+}
+.design-brutalist .chart-axis,
+.design-brutalist .chart-bar-label,
+.design-brutalist .chart-micro {
+  font-size: calc(14px * var(--svg-unit, 1));
+}
+.design-brutalist .chart-big-annotation {
+  font-size: calc(30px * var(--svg-unit, 1));
+}
+.chart-city .chart-city-label {
+  font: 600 calc(12px * var(--svg-unit, 1)) var(--mono);
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.chart-city.portrait-chart .chart-city-label {
+  font-size: calc(12px * var(--svg-unit, 1));
+  stroke-width: 1.5px;
+}
+.chart-city-message {
+  font:
+    calc(18px * var(--svg-unit, 1)) 'DotGothic16',
+    var(--mono);
+  fill: var(--accent);
+  pointer-events: none;
+}
+.chart-circuit-state {
+  font: 500 calc(13px * var(--svg-unit, 1)) var(--mono);
+  fill: #102c47;
+  pointer-events: none;
+}
+.chart-circuit-value {
+  font: calc(12px * var(--svg-unit, 1)) var(--mono);
+  fill: #102c47;
+  pointer-events: none;
+}
+.chart-lollipop-state {
+  font: 700 calc(16px * var(--svg-unit, 1)) var(--body);
+  fill: var(--ink);
+  pointer-events: none;
+}
+.chart-lollipop-value {
+  font: 500 calc(14px * var(--svg-unit, 1)) var(--mono);
+  fill: var(--ink);
+  pointer-events: none;
+}
+.chart-ridge-label {
+  font: calc(14px * var(--svg-unit, 1)) var(--mono);
+  fill: var(--ink);
+  pointer-events: none;
+}
+.chart-calendar-year {
+  font: 600 calc(15px * var(--svg-unit, 1)) var(--heading);
+  fill: var(--ink);
+}
+.chart-calendar-value {
+  font: calc(12px * var(--svg-unit, 1)) var(--mono);
+  fill: #211f1a;
+  pointer-events: none;
+}
+.experiment-chart-caption {
+  padding: 0 25px 23px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 27px;
+  margin-top: auto;
+}
+.experiment-color-key {
+  width: 145px;
+  flex-shrink: 0;
+}
+.experiment-color-key > span {
+  font: 9px var(--mono);
+  letter-spacing: 1px;
+  color: var(--muted-ink);
+}
+.experiment-color-key > div {
+  height: 5px;
+  margin-top: 8px;
+  border: 1px solid var(--line-color);
+}
+.experiment-color-key > p {
+  display: flex;
+  justify-content: space-between;
+  font: 9px var(--mono);
+  margin: 5px 0 0;
+  color: var(--muted-ink);
+}
+.experiment-chart-caption > p {
+  max-width: 380px;
+  text-align: right;
+  color: var(--muted-ink);
+  font-size: 9px;
+  line-height: 1.7;
+  margin: 0;
+}

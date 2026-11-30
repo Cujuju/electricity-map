@@ -1,4 +1,4 @@
-import type { Dataset, Observation, Sector, StateInfo } from './types';
+import type { Dataset, Observation, Sector, StateDatum, StateInfo } from './types';
 
 const stateDefinitions = [
   ['AL', '01', 'Alabama', 'South'],
@@ -80,6 +80,16 @@ export const signed = (value: number | null) =>
   value === null ? '—' : `${value >= 0 ? '+' : ''}${value.toFixed(1)}%`;
 export const sales = (value: number | null | undefined) =>
   value == null ? '—' : `${(value / 1000).toFixed(1)} TWh`;
+
+export function snapshotPeriods(snapshot: { rows: readonly { period: string }[] } | undefined) {
+  return [...new Set(snapshot?.rows.map((row) => row.period) ?? [])].sort();
+}
+
+export function rankedStatesByPrice(states: readonly StateDatum[]) {
+  return states
+    .filter((state) => state.observation?.price != null)
+    .sort((a, b) => b.observation!.price! - a.observation!.price!);
+}
 
 export function indexDataset(dataset: Dataset) {
   return new Map(dataset.rows.map((row) => [`${row.sector}:${row.period}:${row.state}`, row]));

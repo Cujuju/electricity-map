@@ -1,0 +1,112 @@
+@media (max-width: 700px) {
+  .time-grid-scroll {
+    max-height: 420px;
+  }
+  .time-grid th {
+    min-width: 110px;
+    font-size: 10px;
+  }
+  .time-grid th > span {
+    display: none;
+  }
+  .time-grid td button {
+    height: 32px;
+    width: 43px;
+  }
+  .time-grid thead th:not(:first-child) {
+    min-width: 43px;
+  }
+  /* Phone keeps the desktop type; only layout changes. Names are hidden, so the code column fits "AL". */
+  .lab-time-panel .time-grid th {
+    min-width: 0;
+  }
+  .lab-time-panel .time-grid thead th:first-child {
+    white-space: normal;
+    width: 0;
+  }
+  /* Taller cells for touch. */
+  .lab-time-panel .time-grid td button {
+    height: 32px;
+  }
+  .analysis-footer {
+    line-height: 1.9;
+    gap: 13px;
+    padding: 22px 0;
+  }
+  .utility-intro {
+    gap: 13px;
+    margin: 23px 0;
+    flex-wrap: wrap;
+  }
+  .utility-intro > svg {
+    width: 26px;
+    height: 26px;
+  }
+  .utility-intro > div {
+    flex: 1;
+  }
+  .utility-intro h2 {
+    font-size: 26px;
+    line-height: 1.2;
+  }
+  .utility-intro > a {
+    margin-left: 39px;
+  }
+  .lab-utility-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 13px;
+  }
+  .lab-utility-controls > label {
+    min-width: 0;
+  }
+  /* 16px is the smallest text field size that stops iOS Safari zooming the page on focus. */
+  .lab-utility-controls input {
+    font-size: 16px;
+  }
+  .lab-utility-controls .utility-search {
+    grid-column: 1/-1;
+  }
+  .lab-utility-controls .lab-action {
+    grid-column: 1/-1;
+    width: 100%;
+    font-size: 11px;
+  }
+  .utility-workspace {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .utility-list {
+    max-height: 430px;
+  }
+  .utility-result {
+    padding: 16px 7px;
+    gap: 15px;
+  }
+  .utility-result b {
+    font-size: 21px;
+  }
+  .utility-profile h2 {
+    font-size: 30px;
+  }
+  .utility-price {
+    font-size: 48px;
+  }
+  .utility-coverage-note {
+    font-size: 10px !important;
+  }
+  .lab-loading h1 {
+    font-size: 34px;
+  }
+}
+@media (max-width: 760px) {
+  html[data-dashboard='original'] .sidebar {
+    height: auto;
+    top: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .analysis-map-shape {
+    transition: none;
+  }
+}

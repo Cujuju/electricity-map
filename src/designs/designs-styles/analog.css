@@ -1,0 +1,138 @@
+/* 07 — Analog instrument */
+.design-analog .experiment-masthead {
+  height: 83px;
+  border-bottom: 2px solid var(--line-color);
+}
+.design-analog .experiment-brand {
+  font-family: var(--mono);
+  font-size: 16px;
+  letter-spacing: 0;
+}
+.design-analog .experiment-hero {
+  padding: 35px 0;
+}
+.design-analog .experiment-hero h1 {
+  letter-spacing: 0;
+  line-height: 0.88;
+}
+.design-analog .experiment-hero-emblem {
+  background:
+    repeating-conic-gradient(
+      from 0deg,
+      color-mix(in srgb, var(--ink) 25%, transparent) 0deg 1deg,
+      transparent 1deg 8deg
+    ),
+    var(--surface-alt);
+  box-shadow: inset 0 3px 8px color-mix(in srgb, var(--ink) 14%, transparent);
+  width: 180px;
+  height: 180px;
+  border-color: var(--line-color);
+  color: var(--muted-ink);
+}
+.design-analog .experiment-hero-emblem::before {
+  background: linear-gradient(135deg, var(--surface), var(--surface-alt));
+  border: 1px solid var(--line-color);
+  box-shadow: 3px 5px 12px color-mix(in srgb, var(--ink) 16%, transparent);
+  inset: 20px;
+}
+.design-analog .experiment-hero-emblem > svg {
+  position: relative;
+  width: 64px;
+  color: var(--ink);
+}
+.design-analog .experiment-hero-emblem > small {
+  position: relative;
+  z-index: 1;
+  font-size: 9px;
+}
+.design-analog .experiment-hero-copy > p {
+  font-family: var(--mono);
+  font-size: 10px;
+  max-width: 470px;
+  line-height: 1.9;
+}
+.design-analog .experiment-toolbar {
+  border-top: 2px solid var(--line-color);
+  border-bottom: 2px solid var(--line-color);
+}
+.design-analog .experiment-metrics {
+  gap: 18px;
+}
+.design-analog .experiment-metric {
+  box-shadow: inset 0 2px 4px color-mix(in srgb, var(--ink) 10%, transparent);
+  background: var(--surface-alt);
+}
+.design-analog .experiment-metric strong {
+  font: 500 44px var(--mono);
+  letter-spacing: -3px;
+}
+.design-analog .experiment-content {
+  grid-template-columns: minmax(0, 1fr) 280px;
+}
+.design-analog .experiment-chart-panel {
+  background: var(--surface-inverse);
+  color: var(--ink-inverse);
+  --paper: var(--surface-inverse);
+  --ink: var(--ink-inverse);
+  --muted-ink: var(--muted-inverse);
+  --line-color: var(--line-inverse);
+  --chart-halo: var(--surface-inverse);
+  border: 8px solid color-mix(in srgb, var(--line-color) 70%, var(--surface-alt));
+  box-shadow: inset 0 0 40px #0005;
+  border-radius: max(var(--radius-exp), 12px);
+}
+.design-analog .experiment-chart-heading {
+  padding: 23px 22px 0;
+}
+.design-analog .experiment-chart-heading h2 {
+  font: 17px var(--mono);
+  letter-spacing: -0.5px;
+}
+.design-analog .experiment-chart-stamp {
+  background: color-mix(in srgb, var(--surface-inverse) 80%, #000);
+}
+.design-analog .experiment-specimen {
+  background: var(--surface-inverse);
+  color: var(--ink-inverse);
+  --ink: var(--ink-inverse);
+  --muted-ink: var(--muted-inverse);
+  --line-color: var(--line-inverse);
+  border: 3px solid color-mix(in srgb, var(--line-inverse) 85%, transparent);
+  box-shadow: inset 0 0 25px #0002;
+}
+.design-analog .experiment-state-name > span {
+  font-family: var(--mono);
+  font-style: normal;
+  border-color: var(--accent);
+}
+.design-analog .experiment-state-name h2 {
+  font-family: var(--mono);
+  font-size: 17px;
+}
+.design-analog .experiment-state-price strong {
+  font-family: var(--mono);
+  font-size: 42px;
+  letter-spacing: -3px;
+  color: var(--accent);
+}
+.design-analog .experiment-state-note > p {
+  font: 10px/1.8 var(--mono);
+}
+.design-analog .experiment-rankings {
+  background: var(--surface-alt);
+}
+.design-analog .experiment-timeline {
+  border: 2px solid var(--line-color);
+  background: var(--surface-alt);
+  box-shadow: inset 0 2px 4px color-mix(in srgb, var(--ink) 10%, transparent);
+}
+.design-analog .experiment-play {
+  background: var(--accent);
+  box-shadow: 1px 3px 4px color-mix(in srgb, var(--ink) 25%, transparent);
+  border: 2px solid color-mix(in srgb, var(--accent) 75%, var(--ink));
+  color: var(--accent-ink) !important;
+}
+.design-analog .experiment-rankings h2 {
+  font: 23px var(--heading);
+  letter-spacing: 0.7px;
+}

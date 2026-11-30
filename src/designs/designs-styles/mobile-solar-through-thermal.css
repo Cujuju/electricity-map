@@ -1,0 +1,210 @@
+@media (max-width: 700px) {
+  .design-solar .experiment-hero-emblem {
+    top: 58px;
+    right: 0;
+    width: 70px;
+    height: 70px;
+    opacity: 0.75;
+  }
+  .design-solar .chart-editorial {
+    font-size: 30px;
+  }
+  .design-brutalist .experiment-brand {
+    font-size: 18px;
+  }
+  .design-brutalist .experiment-hero h1 {
+    margin-top: 22px;
+    max-width: 300px;
+  }
+  .design-brutalist .experiment-hero-emblem {
+    top: 43px;
+    right: 0;
+    width: 70px;
+    height: 70px;
+    opacity: 0.65;
+    border-width: 2px;
+  }
+  .design-brutalist .experiment-hero-emblem > span {
+    font-size: 53px;
+  }
+  .design-brutalist .experiment-hero-copy > p {
+    max-width: 280px;
+  }
+  .design-brutalist .experiment-toolbar {
+    border-width: 2px;
+  }
+  .design-brutalist .experiment-metrics {
+    border-width: 2px;
+  }
+  .design-brutalist .experiment-metric {
+    padding: 13px 10px;
+  }
+  .design-brutalist .experiment-metric + .experiment-metric {
+    border-left-width: 1px;
+  }
+  .design-brutalist .experiment-metric strong {
+    font-size: 43px;
+  }
+  .design-brutalist .experiment-content {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'chart' 'specimen' 'ranking';
+    gap: 0;
+  }
+  .design-brutalist .experiment-chart-heading h2 {
+    font-size: 27px;
+  }
+  .design-brutalist .design-chart {
+    min-height: 260px;
+  }
+  .design-brutalist .experiment-specimen {
+    border-right: 0;
+    border-bottom: 2px solid;
+    gap: 0 18px;
+    padding: 21px 17px;
+  }
+  .design-brutalist .experiment-specimen-top {
+    grid-column: 1/-1;
+    margin-bottom: 17px;
+  }
+  .design-brutalist .experiment-state-name {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .design-brutalist .experiment-state-price {
+    grid-column: 1;
+    grid-row: 3;
+    margin: 13px 0 6px;
+  }
+  .design-brutalist .experiment-state-price strong {
+    font-size: 59px;
+  }
+  .design-brutalist .experiment-comparison {
+    grid-column: 1;
+    grid-row: 4;
+  }
+  .design-brutalist .experiment-state-facts {
+    grid-column: 2;
+    grid-row: 2/5;
+  }
+  .design-brutalist .experiment-state-note {
+    grid-column: 1/-1;
+    grid-row: 5;
+  }
+  .design-brutalist .experiment-rankings {
+    padding: 22px 18px;
+  }
+  .design-brutalist .experiment-ranking-row {
+    padding: 10px 0;
+  }
+  .design-brutalist .experiment-metric > div > span {
+    max-width: none;
+  }
+  .design-brutalist .experiment-state-name h2 {
+    font-size: 25px;
+  }
+  .design-arcade .experiment-brand {
+    font-size: 16px;
+  }
+  .design-arcade .experiment-hero h1 {
+    text-shadow: 3px 3px #a82f9b;
+    margin-left: 4px;
+  }
+  .design-arcade .experiment-hero-emblem {
+    width: 67px;
+    height: 67px;
+    right: 1px;
+    top: 65px;
+  }
+  .design-arcade .experiment-hero-emblem > span {
+    font-size: 37px;
+    letter-spacing: -4px;
+  }
+  .design-arcade .experiment-metric strong {
+    font-size: 28px;
+  }
+  .design-arcade .experiment-metrics {
+    gap: 8px;
+  }
+  .design-arcade .experiment-chart-heading h2 {
+    font-size: 17px;
+    line-height: 1.4;
+  }
+  .design-arcade .experiment-state-price strong {
+    font-size: 37px;
+  }
+  .design-blueprint .experiment-brand {
+    letter-spacing: 0.2px;
+  }
+  .design-blueprint .experiment-hero h1 {
+    line-height: 1;
+  }
+  .design-blueprint .experiment-hero-emblem {
+    width: 72px;
+    height: 72px;
+    top: 45px;
+    right: -2px;
+  }
+  .design-blueprint .experiment-hero-emblem > span {
+    font-size: 34px;
+    margin: 0;
+  }
+  .design-blueprint .experiment-hero-emblem::after {
+    display: none;
+  }
+  .design-blueprint .experiment-hero-copy > p {
+    max-width: 270px;
+  }
+  .design-blueprint .experiment-metric strong {
+    font-size: 28px;
+    letter-spacing: -2px;
+  }
+  .design-blueprint .experiment-metric {
+    padding: 12px 10px;
+  }
+  .design-blueprint .experiment-chart-heading h2 {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  .design-blueprint .experiment-state-price strong {
+    font-size: 36px;
+  }
+  .design-blueprint .experiment-rankings h2 {
+    font-size: 19px;
+  }
+  .design-thermal .experiment-brand {
+    font-size: 22px;
+  }
+  .design-thermal .experiment-hero h1 {
+    line-height: 0.85;
+  }
+  .design-thermal .experiment-hero-emblem {
+    width: 72px;
+    height: 72px;
+    top: 56px;
+    opacity: 0.7;
+  }
+  .design-thermal .experiment-hero-emblem > span {
+    font-size: 46px;
+  }
+  .design-thermal .experiment-metric strong {
+    font-size: 44px;
+  }
+  .design-thermal .experiment-metric {
+    padding: 13px 10px;
+  }
+  .design-thermal .chart-thermal {
+    min-height: 300px;
+  }
+  .design-thermal .experiment-chart-heading h2 {
+    font-size: 27px;
+  }
+  .design-thermal .experiment-state-price strong {
+    font-size: 57px;
+  }
+  .design-thermal .experiment-state-name h2 {
+    font-size: 25px;
+  }
+  .design-thermal .experiment-state-note > p {
+    font-size: 19px;
+  }
+}

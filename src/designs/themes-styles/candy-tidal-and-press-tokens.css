@@ -1,0 +1,93 @@
+.theme-candy {
+  --paper: #d4c2ff;
+  --surface: #f5dcf5;
+  --surface-alt: #e7dbff;
+  --surface-inverse: #2b2048;
+  --ink: #2b2048;
+  --ink-inverse: #f9ff82;
+  --muted-ink: #604a7a;
+  --muted-inverse: #d4c2ff;
+  --line-color: #2b2048;
+  --line-inverse: #f9ff8240;
+  --accent: #f9ff82;
+  --accent-ink: #2b2048;
+  --secondary-signal: #a8559e;
+  --chart-halo: var(--surface);
+  --lab-em-color: var(--ink);
+  --up: #c83232;
+  --down: #1f6b56;
+  --heading: 'Fraunces', Georgia, serif;
+  --body: 'Space Grotesk', sans-serif;
+  --radius-exp: 18px;
+  --hero-title-scale: 1;
+  --bg: var(--paper);
+  --panel: var(--surface);
+  --line: var(--line-color);
+  --muted: var(--muted-ink);
+  color-scheme: light;
+  background-color: var(--paper);
+  background-image: radial-gradient(#684a7a1a 0.8px, transparent 0.8px);
+  background-size: 17px 17px;
+}
+
+.theme-tidal {
+  --paper: #0b303a;
+  --surface: #123e4a;
+  --surface-alt: #164855;
+  --surface-inverse: #08242c;
+  --ink: #e0f5f2;
+  --ink-inverse: #e0f5f2;
+  --muted-ink: #97b9bc;
+  --muted-inverse: #97b9bc;
+  --line-color: #b8eeef30;
+  --line-inverse: #b8eeef38;
+  --accent: #99ead6;
+  --accent-ink: #153a3b;
+  --secondary-signal: #6eb5cc;
+  --chart-halo: var(--paper);
+  --lab-em-color: var(--accent);
+  --up: #f2a988;
+  --down: #8cebd4;
+  --heading: 'DM Sans', sans-serif;
+  --body: 'DM Sans', sans-serif;
+  --radius-exp: 20px;
+  --hero-title-scale: 1;
+  --bg: var(--paper);
+  --panel: var(--surface);
+  --line: var(--line-color);
+  --muted: var(--muted-ink);
+  color-scheme: dark;
+  background:
+    radial-gradient(ellipse at 75% 3%, #a3e9e923, transparent 40%),
+    radial-gradient(ellipse at 5% 70%, #5489a923, transparent 40%), var(--paper);
+}
+
+.theme-press {
+  --paper: #eee9dd;
+  --surface: #eee9dd;
+  --surface-alt: #e5dfd1;
+  --surface-inverse: #292823;
+  --ink: #292823;
+  --ink-inverse: #f4efe3;
+  --muted-ink: #6d695d;
+  --muted-inverse: #c8c3b6;
+  --line-color: #29282355;
+  --line-inverse: #f4efe338;
+  --accent: #bb462c;
+  --accent-ink: #fff7e6;
+  --secondary-signal: #6e7b63;
+  --chart-halo: var(--paper);
+  --lab-em-color: var(--ink);
+  --up: #a93b24;
+  --down: #2f6b4f;
+  --heading: 'Instrument Serif', Georgia, serif;
+  --body: 'DM Sans', sans-serif;
+  --radius-exp: 0px;
+  --hero-title-scale: 1;
+  --bg: var(--paper);
+  --panel: var(--surface);
+  --line: var(--line-color);
+  --muted: var(--muted-ink);
+  color-scheme: light;
+  background: var(--paper);
+}

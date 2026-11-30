@@ -1,0 +1,130 @@
+@media (max-width: 1180px) {
+  .analysis-main {
+    padding: 0 28px;
+  }
+  .lab-map-layout {
+    grid-template-columns: minmax(0, 1fr) 265px;
+  }
+  .lab-panel {
+    padding: 20px;
+  }
+  .lab-kpis > div {
+    padding: 18px;
+  }
+  .lab-records {
+    gap: 12px;
+  }
+  .lab-records > div {
+    padding: 16px;
+  }
+  .lab-records strong {
+    font-size: 25px;
+  }
+  .lab-panel-title h2 {
+    font-size: 22px;
+  }
+  .lab-panel-title > select {
+    max-width: 170px;
+  }
+  .lab-map-panel .lab-panel-title {
+    flex-wrap: wrap;
+  }
+  .utility-workspace {
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+  .analysis-orbit {
+    width: 180px;
+    height: 180px;
+  }
+  .design-browse {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .analysis-main {
+    padding: 0 23px;
+  }
+  .analysis-orbit {
+    width: 145px;
+    height: 145px;
+    margin-right: 12px;
+  }
+  .analysis-orbit > svg {
+    width: 40px;
+  }
+  .analysis-orbit > span {
+    font-size: 19px;
+  }
+  .analysis-orbit small {
+    letter-spacing: 0.5px;
+  }
+  .lab-map-layout {
+    grid-template-columns: minmax(0, 1fr) 245px;
+    gap: 15px;
+  }
+  .lab-panel {
+    padding: 18px;
+  }
+  .lab-kpis strong {
+    font-size: 33px;
+  }
+  .lab-state-value {
+    font-size: 35px;
+  }
+  .lab-state-panel h2 {
+    font-size: 25px;
+  }
+  .lab-map-legend {
+    display: block;
+  }
+  .lab-map-legend > div {
+    max-width: none;
+  }
+  .lab-map-legend p {
+    margin-top: 10px;
+    max-width: none;
+    text-align: left;
+  }
+  .lab-records {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lab-records strong {
+    font-size: 29px;
+  }
+  .lab-bottom-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+  }
+  .lab-mover {
+    gap: 6px;
+  }
+  .lab-mover > strong {
+    min-width: 50px;
+  }
+  .lab-mover > small {
+    display: none;
+  }
+  .lab-drivers h2 {
+    font-size: 29px;
+  }
+  .utility-workspace {
+    grid-template-columns: minmax(0, 1fr) 270px;
+    gap: 15px;
+  }
+  .utility-result {
+    padding: 14px 4px;
+    gap: 10px;
+  }
+  .utility-profile h2 {
+    font-size: 24px;
+  }
+  .utility-price {
+    font-size: 40px;
+  }
+  .lab-controls {
+    gap: 13px;
+  }
+  .lab-controls > label {
+    min-width: 150px;
+  }
+}

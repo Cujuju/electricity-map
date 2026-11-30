@@ -1,0 +1,260 @@
+/* Refinement layer: legibility floor, label halos, mobile composition.
+   Kept last; `.design-dashboard` prefix outranks equal-specificity skin rules by order. */
+.design-dashboard {
+  /* Smallest uppercase mono label that stays readable at 1x. */
+  --type-micro: 9px;
+  /* Smallest sentence-case note. */
+  --type-note: 10px;
+  /* Optical inset so rotated emblems stay inside the content edge. */
+  --emblem-bleed: 0px;
+}
+.design-dashboard .experiment-masthead {
+  height: auto;
+  min-height: 64px;
+  justify-content: space-between;
+  padding: 10px 0;
+}
+@media (min-width: 1100px) {
+  .design-dashboard .experiment-metrics {
+    margin-bottom: 14px;
+  }
+  .design-dashboard .experiment-metric {
+    padding: 14px 18px;
+  }
+  .design-dashboard .experiment-timeline {
+    margin-top: 14px;
+    padding: 12px 18px;
+  }
+  .design-dashboard .experiment-footer {
+    margin-top: 14px;
+    padding: 12px 0 16px;
+  }
+}
+.design-dashboard .experiment-brand {
+  position: static;
+  left: auto;
+  transform: none;
+  font: 600 10.5px/1 'Space Grotesk', sans-serif;
+  letter-spacing: 0.9px;
+  color: var(--ink);
+  text-shadow: none;
+}
+.design-dashboard .experiment-brand-icon {
+  display: none;
+}
+.design-dashboard .experiment-edition {
+  margin: 0;
+  max-width: none;
+  line-height: 1;
+}
+.design-dashboard .experiment-kicker,
+.design-dashboard .experiment-edition,
+.design-dashboard .experiment-masthead-actions button,
+.design-dashboard .experiment-masthead-actions a,
+.design-dashboard .experiment-filter > label,
+.design-dashboard .experiment-snapshot,
+.design-dashboard .experiment-export,
+.design-dashboard .experiment-metric > span,
+.design-dashboard .experiment-metric small,
+.design-dashboard .experiment-metric > div,
+.design-dashboard .experiment-section-label,
+.design-dashboard .experiment-chart-stamp,
+.design-dashboard .experiment-chart-stamp small,
+.design-dashboard .experiment-color-key > span,
+.design-dashboard .experiment-color-key > p,
+.design-dashboard .experiment-state-name p,
+.design-dashboard .experiment-state-price > span,
+.design-dashboard .experiment-mini-years,
+.design-dashboard .experiment-ranking-row > span:first-child,
+.design-dashboard .experiment-timeline-label > span,
+.design-dashboard .experiment-timeline-track > div,
+.design-dashboard .experiment-footer {
+  font-size: var(--type-micro);
+}
+.design-dashboard .experiment-metric > div > span,
+.design-dashboard .experiment-chart-heading p,
+.design-dashboard .experiment-chart-caption > p,
+.design-dashboard .experiment-comparison,
+.design-dashboard .experiment-state-facts > div,
+.design-dashboard .experiment-state-facts strong,
+.design-dashboard .experiment-rankings > p,
+.design-dashboard .experiment-data-notes > summary,
+.design-dashboard .experiment-data-notes p {
+  font-size: var(--type-note);
+}
+.design-dashboard .experiment-color-key > span {
+  letter-spacing: 0.6px;
+}
+.design-dashboard .experiment-timeline-label {
+  min-width: max-content;
+}
+.design-dashboard .experiment-toolbar {
+  flex-wrap: wrap;
+  row-gap: 10px;
+}
+.design-press .experiment-edition {
+  letter-spacing: 1px;
+}
+.design-blueprint .experiment-hero-copy > p,
+.design-analog .experiment-hero-copy > p {
+  font-size: 11px;
+}
+.design-dashboard .experiment-hero-emblem {
+  margin-right: var(--emblem-bleed);
+}
+.design-brutalist {
+  --emblem-bleed: 8px;
+}
+.design-arcade {
+  --emblem-bleed: 16px;
+}
+.design-blueprint {
+  --emblem-bleed: 10px;
+}
+.design-cosmic {
+  --emblem-bleed: 14px;
+}
+.design-tidal,
+.design-candy {
+  --emblem-bleed: 6px;
+}
+
+/* Labels that cross marks get a halo in the panel color. */
+.design-chart {
+  --chart-halo: var(--surface);
+}
+.chart-state-label,
+.chart-axis,
+.chart-ridge-label {
+  paint-order: stroke;
+  stroke: var(--chart-halo);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+/* Ridges overlap by design; translucent fill keeps upper ridgelines visible. */
+.chart-ridges .data-mark {
+  fill-opacity: 0.36;
+}
+
+/* Brutalist chart spans the full panel instead of a capped, centered strip. */
+.design-brutalist .design-chart {
+  max-height: none;
+  min-height: 0;
+  flex: none;
+  aspect-ratio: 900 / 540;
+}
+
+/* Ranking meters: tracks contrast with both ends of each price palette. */
+.design-dashboard .experiment-ranking-meter {
+  height: 4px;
+}
+/* Dark-panel meters: outlined fill keeps price colour and reads as the bar. */
+.design-brutalist .experiment-ranking-meter > i,
+.design-thermal .experiment-ranking-meter > i {
+  box-shadow: inset 0 0 0 1px var(--ink-inverse);
+}
+.design-analog .experiment-ranking-meter > i {
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.design-brutalist .experiment-ranking-meter,
+.design-thermal .experiment-ranking-meter,
+.design-analog .experiment-ranking-meter {
+  height: 6px;
+}
+
+@media (max-width: 940px) {
+  .design-dashboard .experiment-color-key {
+    width: 120px;
+  }
+}
+
+@media (max-width: 700px) {
+  .design-dashboard {
+    --emblem-bleed: 0px;
+  }
+  /* Emblem shares the kicker row instead of overlapping the headline. */
+  .design-dashboard .experiment-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 16px;
+    row-gap: 0;
+    align-items: center;
+  }
+  .design-dashboard .experiment-hero-copy {
+    display: contents;
+  }
+  .design-dashboard .experiment-kicker {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .design-dashboard .experiment-hero-emblem {
+    position: static;
+    grid-column: 2;
+    grid-row: 1;
+    opacity: 1;
+  }
+  .design-dashboard .experiment-hero h1 {
+    grid-column: 1 / -1;
+    margin-top: 14px;
+    max-width: none;
+  }
+  .design-dashboard .experiment-hero-copy > p {
+    grid-column: 1 / -1;
+  }
+
+  /* National price leads full width; sales and spread pair beneath. */
+  .design-dashboard .experiment-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .design-dashboard .experiment-metric > span {
+    min-height: 0;
+  }
+  .design-dashboard .experiment-metric > div {
+    min-height: 0;
+  }
+  .design-dashboard .metric-national {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 16px;
+    align-items: end;
+  }
+  .design-dashboard .metric-national > span {
+    grid-column: 1 / -1;
+  }
+  .design-dashboard .metric-national > p {
+    margin-bottom: 0;
+  }
+  .design-dashboard .metric-national > div,
+  .design-dashboard .metric-national > div > span {
+    text-align: right;
+  }
+  .design-brutalist .experiment-metric.metric-sales,
+  .design-blueprint .experiment-metric.metric-sales,
+  .design-thermal .experiment-metric.metric-sales,
+  .design-press .experiment-metric.metric-sales {
+    border-left: 0;
+  }
+  .design-brutalist .metric-sales,
+  .design-brutalist .metric-range,
+  .design-thermal .metric-sales,
+  .design-thermal .metric-range {
+    border-top: 1px solid var(--ink);
+  }
+  .design-blueprint .metric-sales,
+  .design-blueprint .metric-range,
+  .design-press .metric-sales,
+  .design-press .metric-range {
+    border-top: 1px solid var(--line-color);
+  }
+  .design-press .experiment-metric.metric-sales {
+    padding-left: 0;
+  }
+
+  /* Height follows the viewBox, so no empty letterbox bands. */
+  .design-dashboard .design-chart {
+    min-height: 0;
+    height: auto;
+    aspect-ratio: 900 / 540;
+  }
+}

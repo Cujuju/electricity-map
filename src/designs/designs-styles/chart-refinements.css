@@ -1,0 +1,53 @@
+/* Chart geometry refinements following the Opus visual review. */
+.design-solar .design-chart:not(.portrait-chart) {
+  flex: none;
+  min-height: 0;
+  aspect-ratio: 720 / 540;
+}
+.design-press .design-chart:not(.portrait-chart) {
+  flex: none;
+  min-height: 0;
+  aspect-ratio: 900 / 435;
+}
+.chart-thermal:not(.portrait-chart) .design-state-mark:hover .data-mark,
+.chart-thermal:not(.portrait-chart) .design-state-mark.is-picked .data-mark {
+  stroke-width: 15px;
+}
+.design-dashboard .design-chart.portrait-chart {
+  flex: none;
+  width: min(100%, 480px);
+  min-height: 0;
+  max-height: none;
+  height: auto;
+  aspect-ratio: auto;
+  margin: 20px auto 16px;
+}
+.portrait-chart text {
+  font: calc(12px * var(--svg-unit, 1)) var(--mono);
+  fill: var(--ink);
+  pointer-events: none;
+}
+.portrait-chart .portrait-state-code {
+  font-weight: 500;
+  paint-order: stroke;
+  stroke: var(--chart-halo, var(--paper));
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.portrait-chart .portrait-value {
+  font-size: calc(12px * var(--svg-unit, 1));
+  letter-spacing: -0.35px;
+}
+.portrait-chart .portrait-note,
+.portrait-chart .portrait-small {
+  font-size: calc(10px * var(--svg-unit, 1));
+  letter-spacing: 0.3px;
+}
+.portrait-chart .portrait-center {
+  font: 500 calc(29px * var(--svg-unit, 1)) var(--heading);
+  letter-spacing: -1.4px;
+}
+.chart-thermal.portrait-chart .design-state-mark:hover .data-mark,
+.chart-thermal.portrait-chart .design-state-mark.is-picked .data-mark {
+  stroke-width: 8px;
+}
