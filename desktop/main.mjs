@@ -5,6 +5,8 @@ import { fileURLToPath } from 'node:url';
 import { createApp } from '../server/index.mjs';
 import { installMenu } from './menu.mjs';
 import {
+  applyDevCdpSwitches,
+  clearDevCdpPortFile,
   desktopCSP,
   isExternalURL,
   isTrustedURL,
@@ -198,6 +200,15 @@ function activate(search) {
 if (!app.requestSingleInstanceLock()) {
   app.quit();
 } else {
+  const userDataDir = app.getPath('userData');
+  const devCdp = applyDevCdpSwitches({
+    isPackaged: app.isPackaged,
+    development,
+    argv: process.argv,
+    env: process.env,
+    commandLine: app.commandLine,
+    userDataDir,
+  });
   app.on('second-instance', (_event, argv) =>
     activate(argv.map(searchFromDeepLink).find((s) => s !== null)),
   );
@@ -216,6 +227,7 @@ if (!app.requestSingleInstanceLock()) {
     stopping = true;
     clearTimeout(saveTimer);
     saveState();
+    if (devCdp) clearDevCdpPortFile(userDataDir);
     void (async () => {
       if (api?.listening) {
         api.closeAllConnections();
