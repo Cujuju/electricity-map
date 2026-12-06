@@ -1,5 +1,6 @@
-import { _electron as electron, expect, test, type ElectronApplication } from '@playwright/test';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { _electron as electron, chromium, expect, test, type ElectronApplication } from '@playwright/test';
+import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import electronPath from 'electron';
@@ -218,6 +219,134 @@ test('desktop development runs Vite and its Node API and shuts both down', async
       .toBe('stopped');
   } finally {
     await app?.close().catch(() => {});
+    await services?.close();
+    if (profile.startsWith(join(tmpdir(), 'electricity-map-test-')))
+      await rm(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+  }
+});
+
+test('desktop development enables loopback ephemeral CDP and writes DevToolsActivePort', async () => {
+  test.skip(
+    Boolean(process.env.ELECTRICITY_MAP_EXECUTABLE),
+    'Development mode belongs to the source checkout.',
+  );
+  const profile = await mkdtemp(join(tmpdir(), 'electricity-map-test-'));
+  const root = resolve(import.meta.dirname, '..');
+  const env: Record<string, string> = Object.fromEntries(
+    Object.entries(process.env).filter(
+      (entry): entry is [string, string] => entry[1] !== undefined,
+    ),
+  );
+  env.ELECTRICITY_MAP_PROFILE = profile;
+  delete env.ELECTRICITY_MAP_CDP_PORT;
+  delete env.ELECTRON_RUN_AS_NODE;
+  let child: ChildProcess | undefined;
+  let services: Awaited<ReturnType<typeof startDevelopment>> | undefined;
+  try {
+    services = await startDevelopment();
+    env.ELECTRICITY_MAP_RENDERER_URL = services.origin;
+    child = spawn(String(electronPath), [root, '--dev'], {
+      cwd: root,
+      env,
+      stdio: 'ignore',
+    });
+    const exited = new Promise<string>((resolveExit) => {
+      child!.once('exit', (code, signal) => resolveExit(`exit ${code ?? signal ?? 'unknown'}`));
+      child!.once('error', (error) => resolveExit(`error ${error.message}`));
+    });
+    let exitNotice: string | null = null;
+    void exited.then((notice) => {
+      exitNotice = notice;
+    });
+    const activePortFile = join(profile, 'DevToolsActivePort');
+    let lines: string[] = [];
+    await expect
+      .poll(
+        async () => {
+          if (exitNotice) throw new Error(`Electron exited before writing DevToolsActivePort: ${exitNotice}`);
+          const raw = await readFile(activePortFile, 'utf8').catch(() => '');
+          lines = raw
+            .split(/\r?\n/)
+            .map((line) => line.trim())
+            .filter(Boolean);
+          return lines.length;
+        },
+        { timeout: 25000, intervals: [100, 250, 500] },
+      )
+      .toBeGreaterThanOrEqual(2);
+    const port = Number(lines[0]);
+    const wsPath = lines[1];
+    expect(Number.isInteger(port) && port >= 1 && port <= 65535).toBe(true);
+    expect(wsPath).toMatch(/^\/devtools\/browser\//);
+    const response = await fetch(`http://127.0.0.1:${port}/json/version`, {
+      signal: AbortSignal.timeout(5000),
+    });
+    expect(response.status).toBe(200);
+    const version = (await response.json()) as { Browser?: string; webSocketDebuggerUrl?: string };
+    expect(version.Browser).toBeTruthy();
+    expect(version.webSocketDebuggerUrl).toBe(`ws://127.0.0.1:${port}${wsPath}`);
+
+    // Connect over CDP and trigger an orderly quit so before-quit clears DevToolsActivePort.
+    if (process.platform === 'darwin') {
+      child.kill('SIGTERM');
+    } else {
+      const browser = await chromium.connectOverCDP(`http://127.0.0.1:${port}`);
+      try {
+        await expect
+          .poll(() => browser.contexts().flatMap((context) => context.pages()).length, {
+            timeout: 15000,
+          })
+          .toBeGreaterThan(0);
+        const page = browser.contexts().flatMap((context) => context.pages())[0];
+        await page.waitForURL(`${services.origin}/**`, {
+          waitUntil: 'domcontentloaded',
+          timeout: 20000,
+        });
+        await expect(page.getByRole('button', { name: 'Close window', exact: true })).toBeVisible({
+          timeout: 20000,
+        });
+        await page.evaluate(() => {
+          (window as { electricityDesktop?: { close(): void } }).electricityDesktop?.close();
+        });
+      } finally {
+        await browser.close().catch(() => {});
+      }
+    }
+    await expect.poll(() => exitNotice, { timeout: 15000 }).toBe('exit 0');
+    expect(await readFile(activePortFile, 'utf8').catch(() => null)).toBeNull();
+
+    // Relaunch the same profile with a stale DevToolsActivePort and opt-out env; startup must clear it.
+    await writeFile(activePortFile, `${port}\n${wsPath}\n`);
+    child = spawn(String(electronPath), [root, '--dev'], {
+      cwd: root,
+      env: { ...env, ELECTRICITY_MAP_CDP_PORT: 'off' },
+      stdio: 'ignore',
+    });
+    await expect
+      .poll(() => readFile(activePortFile, 'utf8').catch(() => null), {
+        timeout: 15000,
+        intervals: [100, 250, 500],
+      })
+      .toBeNull();
+  } finally {
+    if (child?.pid && child.exitCode === null && child.signalCode === null) {
+      if (process.platform === 'win32') {
+        spawnSync('taskkill', ['/pid', String(child.pid), '/T', '/F'], { stdio: 'ignore' });
+      } else {
+        child.kill('SIGTERM');
+      }
+      await new Promise<void>((resolveExit) => {
+        if (child!.exitCode !== null || child!.signalCode !== null) return resolveExit();
+        const timer = setTimeout(() => {
+          if (process.platform !== 'win32') child!.kill('SIGKILL');
+          resolveExit();
+        }, 5000);
+        child!.once('exit', () => {
+          clearTimeout(timer);
+          resolveExit();
+        });
+      });
+    }
     await services?.close();
     if (profile.startsWith(join(tmpdir(), 'electricity-map-test-')))
       await rm(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });

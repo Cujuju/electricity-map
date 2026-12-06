@@ -1,5 +1,5 @@
-import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
-import { dirname } from 'node:path';
+import { mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 
 const PARAMETERS = new Set([
   'view',
@@ -145,6 +145,66 @@ export function writeWindowState(file, state) {
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(`${file}.tmp`, JSON.stringify(state));
   renameSync(`${file}.tmp`, file);
+}
+
+const DEV_CDP_HOST = '127.0.0.1';
+const DEV_CDP_PORT_ENV = 'ELECTRICITY_MAP_CDP_PORT';
+const CDP_ADDRESS_SWITCH = 'remote-debugging-address';
+const CDP_PORT_SWITCH = 'remote-debugging-port';
+const CDP_ACTIVE_PORT_FILE = 'DevToolsActivePort';
+const EPHEMERAL_CDP_PORT = 0;
+// Electron's DevTools socket factory requires port < 65535; 65535 silently falls back to ephemeral.
+const MAX_ELECTRON_CDP_PORT = 65534;
+const CDP_DISABLED_VALUES = new Set(['off', 'false', 'disabled', 'none']);
+
+export function clearDevCdpPortFile(userDataDir) {
+  if (!userDataDir) return;
+  try {
+    rmSync(join(userDataDir, CDP_ACTIVE_PORT_FILE), { force: true });
+  } catch {
+    // Ignore cleanup errors on locked or inaccessible profile paths.
+  }
+}
+
+export function resolveDevCdpPort(raw) {
+  if (raw === undefined || raw === null) return EPHEMERAL_CDP_PORT;
+  if (typeof raw !== 'string') return null;
+  const trimmed = raw.trim();
+  if (!trimmed) return EPHEMERAL_CDP_PORT;
+  if (CDP_DISABLED_VALUES.has(trimmed.toLowerCase())) return null;
+  if (!/^(?:0|[1-9]\d*)$/.test(trimmed)) return null;
+  const port = Number(trimmed);
+  return port <= MAX_ELECTRON_CDP_PORT ? port : null;
+}
+
+export function hasExplicitCdpSwitch(argv = [], commandLine = null) {
+  if (commandLine?.hasSwitch?.(CDP_PORT_SWITCH)) return true;
+  return (
+    Array.isArray(argv) &&
+    argv.some(
+      (arg) =>
+        typeof arg === 'string' &&
+        (arg === `--${CDP_PORT_SWITCH}` || arg.startsWith(`--${CDP_PORT_SWITCH}=`)),
+    )
+  );
+}
+
+export function applyDevCdpSwitches({
+  isPackaged = true,
+  development = false,
+  argv = [],
+  env = {},
+  commandLine,
+  userDataDir = '',
+}) {
+  if (isPackaged || !development) return null;
+  if (hasExplicitCdpSwitch(argv, commandLine)) return null;
+  clearDevCdpPortFile(userDataDir);
+  const port = resolveDevCdpPort(env?.[DEV_CDP_PORT_ENV]);
+  if (port === null) return null;
+  commandLine.appendSwitch(CDP_ADDRESS_SWITCH, DEV_CDP_HOST);
+  commandLine.appendSwitch(CDP_PORT_SWITCH, String(port));
+  return { host: DEV_CDP_HOST, port };
 }
 
 export function readIconPreference(file) {
