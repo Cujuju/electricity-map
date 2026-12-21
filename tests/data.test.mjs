@@ -1,7 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { fetchSector, normalizeRows, numeric, validateDataset, STATE_IDS } from '../server/eia.mjs';
+import {
+  EIA_USER_AGENT,
+  fetchSector,
+  normalizeRows,
+  numeric,
+  validateDataset,
+  STATE_IDS,
+} from '../server/eia.mjs';
 
 const dataset = JSON.parse(
   await readFile(new URL('../data/electricity.json', import.meta.url), 'utf8'),
@@ -89,6 +96,32 @@ test('EIA pagination retrieves all pages in deterministic order', async () => {
   });
   assert.equal(rows.length, 3);
   assert.deepEqual(offsets, ['0', '2']);
+});
+test('EIA requests identify the client, since EIA blocks Node’s default User-Agent', async () => {
+  const agents = [];
+  await fetchSector('RES', {
+    fetcher: async (_input, init) => {
+      agents.push(new Headers(init.headers).get('user-agent'));
+      return Response.json({ response: { total: '1', data: [raw] } });
+    },
+  });
+  assert.deepEqual(agents, [EIA_USER_AGENT]);
+  assert.match(EIA_USER_AGENT, /^electricity-map\/\d+\.\d+\.\d+ \(\+https:\/\/map\.cujuju\.foo\)$/);
+});
+test('EIA HTTP errors name the error page and path without leaking the API key', async () => {
+  const blocked = fetchSector('RES', {
+    apiKey: 'secret-key',
+    fetcher: async () =>
+      new Response('<HTML><HEAD><TITLE>Access Denied</TITLE></HEAD></HTML>', { status: 403 }),
+  });
+  await assert.rejects(blocked, (error) => {
+    assert.match(
+      error.message,
+      /HTTP 403 \(Access Denied\) for https:\/\/api\.eia\.gov\/v2\/electricity\/retail-sales\/data\/$/,
+    );
+    assert.doesNotMatch(error.message, /secret-key/);
+    return true;
+  });
 });
 test('EIA errors and premature pagination fail instead of publishing partial data', async () => {
   await assert.rejects(
