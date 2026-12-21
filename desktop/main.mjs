@@ -175,8 +175,10 @@ function createWindow() {
   window.once('ready-to-show', () => window?.show());
   const search = pendingSearch ?? saved.search;
   pendingSearch = undefined;
+  const contents = window.webContents;
   void window.loadURL(`${origin}/${search}`).catch((error) => {
-    if (error.code === 'ERR_ABORTED') return;
+    // Closing or quitting mid-load destroys the page and rejects with ERR_FAILED; not a startup failure.
+    if (error.code === 'ERR_ABORTED' || contents.isDestroyed()) return;
     dialog.showErrorBox('Electricity Map could not open', error.message);
     app.quit();
   });
@@ -235,7 +237,8 @@ if (!app.requestSingleInstanceLock()) {
       }
     })()
       .catch(console.error)
-      .finally(() => app.quit());
+      // Electron's Quit() overwrites its quitting flag after before-quit returns; a nested quit is undone.
+      .finally(() => setImmediate(() => app.quit()));
   });
   app
     .whenReady()
