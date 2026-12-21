@@ -12,7 +12,7 @@
 // Secrets: environment variables, then <home>/secrets.env (KEY=value lines), then on macOS the
 // login Keychain (service "electricity-map-deploy"). Keys: CLOUDFLARE_API_TOKEN,
 // CLOUDFLARE_ACCOUNT_ID, EIA_API_KEY.
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { homedir } from 'node:os';
@@ -45,12 +45,40 @@ const readState = () => {
   }
 };
 const writeState = (state) => writeFileSync(statePath, JSON.stringify(state, null, 2) + '\n');
+// npm/npx are .cmd shims on Windows and need a shell.
+const needsShell = (command) => windows && command === 'npm';
+// Node prints an uncaught throw as "Error: message" (or TypeError, etc.) on its own stderr line.
+const thrownErrorLine = /^[A-Za-z]*Error: /;
+// Fallback reason when stderr has no thrown error (git, npm): its tail, sized to stay one readable line.
+const stderrTailChars = 500;
+const firstThrownError = (stderr) =>
+  stderr.split(/\r?\n/).map((line) => line.trim()).find((line) => thrownErrorLine.test(line));
+const failure = (command, args, status, stderr) =>
+  new Error(
+    `${command} ${args.join(' ')} failed (${status}): ${firstThrownError(stderr) ?? stderr.trim().slice(-stderrTailChars)}`,
+  );
+
+// Short commands whose output is captured.
 function sh(command, args, options = {}) {
-  // npm/npx are .cmd shims on Windows and need a shell.
-  const result = spawnSync(command, args, { cwd: repo, encoding: 'utf8', shell: windows && command === 'npm', ...options });
+  const result = spawnSync(command, args, { cwd: repo, encoding: 'utf8', shell: needsShell(command), ...options });
   if (result.status !== 0)
-    throw new Error(`${command} ${args.join(' ')} failed (${result.status ?? result.signal ?? result.error?.message}): ${(result.stderr || '').trim().slice(-500)}`);
+    throw failure(command, args, result.status ?? result.signal ?? result.error?.message, result.stderr || '');
   return (result.stdout || '').trim();
+}
+
+// Long steps: output streams to the run log live; stderr is also kept to name the failure.
+function stream(command, args) {
+  return new Promise((resolve, reject) => {
+    const child = spawn(command, args, { cwd: repo, stdio: ['ignore', 'inherit', 'pipe'], shell: needsShell(command) });
+    let stderr = '';
+    child.stderr.setEncoding('utf8');
+    child.stderr.on('data', (chunk) => {
+      process.stderr.write(chunk);
+      stderr += chunk;
+    });
+    child.on('error', reject);
+    child.on('close', (code, signal) => (code === 0 ? resolve() : reject(failure(command, args, code ?? signal, stderr))));
+  });
 }
 
 async function liveAge() {
@@ -99,9 +127,9 @@ try {
   const lockHash = createHash('sha256').update(readFileSync(join(repo, 'package-lock.json'))).digest('hex');
   if (lockHash !== state.lockHash || !existsSync(join(repo, 'node_modules'))) {
     log('npm ci');
-    sh('npm', ['ci', '--no-audit', '--no-fund'], { stdio: 'inherit' });
+    await stream('npm', ['ci', '--no-audit', '--no-fund']);
   }
-  sh(process.execPath, ['scripts/release-pages.mjs'], { stdio: 'inherit' });
+  await stream(process.execPath, ['scripts/release-pages.mjs']);
   writeState({ deployedSha: head, releasedAt: new Date().toISOString(), lockHash, lastError: null });
   log(`RESULT: released ${head.slice(0, 7)} with refreshed EIA data to ${site}`);
 } catch (error) {
