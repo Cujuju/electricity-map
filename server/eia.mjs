@@ -1,4 +1,9 @@
+import packageJson from '../package.json' with { type: 'json' };
+
 export const SECTORS = ['RES', 'COM', 'IND', 'ALL'];
+/** EIA's edge answers Node's default User-Agent (`node`) with 403; an honest identifying one is accepted. */
+export const EIA_USER_AGENT = `electricity-map/${packageJson.version} (+https://map.cujuju.foo)`;
+const EIA_REQUEST_TIMEOUT_MS = 30_000;
 export const STATE_IDS = new Set(
   'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY US'.split(
     ' ',
@@ -79,6 +84,23 @@ export function validateDataset(dataset) {
   return periods;
 }
 
+/** Every EIA request goes through here. Non-OK responses throw with the error page title and URL path; the query is omitted because it carries the API key. */
+export async function fetchEia(url, { fetcher = fetch, timeoutMs = EIA_REQUEST_TIMEOUT_MS } = {}) {
+  const response = await fetcher(url, {
+    headers: { 'User-Agent': EIA_USER_AGENT },
+    signal: AbortSignal.timeout(timeoutMs),
+  });
+  if (!response.ok) {
+    const body = await response.text().catch(() => '');
+    const title = body.match(/<title>([^<]*)<\/title>/i)?.[1]?.trim();
+    const { origin, pathname } = new URL(url);
+    throw new Error(
+      `EIA returned HTTP ${response.status}${title ? ` (${title})` : ''} for ${origin}${pathname}`,
+    );
+  }
+  return response;
+}
+
 export async function fetchSector(
   sector,
   { apiKey = 'DEMO_KEY', fetcher = fetch, frequency = 'quarterly' } = {},
@@ -102,11 +124,10 @@ export async function fetchSector(
       length: '5000',
     });
     if (frequency === 'monthly') query.set('data[3]', 'customers');
-    const response = await fetcher(
+    const response = await fetchEia(
       `https://api.eia.gov/v2/electricity/retail-sales/data/?${query}`,
-      { signal: AbortSignal.timeout(30000) },
+      { fetcher },
     );
-    if (!response.ok) throw new Error(`EIA returned HTTP ${response.status}`);
     const payload = await response.json();
     if (payload.error || !Array.isArray(payload.response?.data))
       throw new Error('EIA returned an invalid response');

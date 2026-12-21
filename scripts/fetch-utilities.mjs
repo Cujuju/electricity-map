@@ -1,13 +1,13 @@
 import { mkdir, writeFile, rename } from 'node:fs/promises';
 import { unzipSync } from 'fflate';
 import { readSheet } from 'read-excel-file/node';
-import { numeric, STATE_IDS } from '../server/eia.mjs';
+import { fetchEia, numeric, STATE_IDS } from '../server/eia.mjs';
 import { validateUtilities } from '../server/utilities.mjs';
 
+/** Annual archives are multi-megabyte zips, slower than API pages. */
+const ARCHIVE_TIMEOUT_MS = 60_000;
 const source = 'https://www.eia.gov/electricity/data/eia861/';
-const response = await fetch(source, { signal: AbortSignal.timeout(30000) });
-if (!response.ok) throw new Error(`EIA index returned ${response.status}`);
-const html = await response.text();
+const html = await (await fetchEia(source)).text();
 const links = [...html.matchAll(/href="([^"]*f861(\d{4})\.zip)"/g)].map((match) => ({
   year: Number(match[2]),
   url: new URL(match[1], source).href,
@@ -22,8 +22,7 @@ const territories = new Map();
 for (const archive of archives) {
   console.log(`Reading EIA-861 ${archive.year}…`);
   const cache = new URL(`../.cache-eia/f861${archive.year}.zip`, import.meta.url);
-  const res = await fetch(archive.url, { signal: AbortSignal.timeout(60000) });
-  if (!res.ok) throw new Error(`Annual archive returned ${res.status}`);
+  const res = await fetchEia(archive.url, { timeoutMs: ARCHIVE_TIMEOUT_MS });
   const bytes = new Uint8Array(await res.arrayBuffer());
   await writeFile(cache, bytes);
   const files = unzipSync(bytes);
