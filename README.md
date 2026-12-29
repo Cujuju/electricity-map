@@ -63,7 +63,7 @@ npm run release:weekly -- --force
 
 This fetches `origin/main` into its own clone, refreshes EIA data, runs all checks and tests, and deploys. It works from any checkout. `npm run release` does the same in the current checkout, which needs `npm install` first.
 
-**Weekly refresh.** T3 Code scheduled tasks run `scripts/local-deploy/runner.mjs` from `origin/main` on Mondays: the Mac at 09:00 and the AMD Windows box at 13:00. A run skips if the live data is under six days old, so the first machine on does the release. Failed tests stop a release, and the site keeps its last good deployment. Refreshed data is deployed but not committed.
+**Weekly refresh.** On the Debian machine, the systemd user timer `electricity-map-release.timer` runs `scripts/local-deploy/weekly-release.sh` on Mondays at 09:00 Pacific. It runs `runner.mjs` from `origin/main` without an agent and retries once; if both attempts fail, `report-failure.sh` starts a T3 Code agent thread to diagnose it. Logs: `journalctl --user -u electricity-map-release`. A run skips if the live data is under six days old. Failed tests stop a release, and the site keeps its last good deployment. Refreshed data is deployed but not committed.
 
 **Secrets.** The scripts read `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` and `EIA_API_KEY` from, in order:
 

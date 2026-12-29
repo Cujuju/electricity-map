@@ -1,0 +1,12 @@
+[Unit]
+Description=Electricity Map weekly release
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/share/electricity-map-deploy/weekly-release.sh
+# Two attempts of about 10 minutes each, with room for slow EIA responses.
+TimeoutStartSec=90min
+# Also runs after a timeout or crash, so every failure reaches an agent.
+ExecStopPost=/bin/sh -c '[ "$$SERVICE_RESULT" = success ] || exec "$$HOME/.local/share/electricity-map-deploy/report-failure.sh"'
+# Covers report-failure.sh's retries.
+TimeoutStopSec=10min
