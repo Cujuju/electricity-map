@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Weekly release without an agent, started by electricity-map-release.timer.
 # Runs the runner from origin/main and retries once, since EIA and network errors usually clear.
-# Exits non-zero if both attempts fail; the service then runs report-failure.sh.
+# Exits non-zero if both attempts fail or the runner is killed; the service then runs report-failure.sh.
 # Arguments go to the runner (e.g. --force).
 set -uo pipefail
 
@@ -17,7 +17,10 @@ release() {
 }
 
 mkdir -p "$home"
-release "$@" && exit
+release "$@"
+status=$?
+# Above 128 means killed by a signal. That leaves the runner's lock, so a retry would skip and look successful.
+if ((status == 0 || status > 128)); then exit "$status"; fi
 echo "First attempt failed; retrying in ${retry_delay_seconds}s."
 sleep "$retry_delay_seconds"
 release "$@"

@@ -8,7 +8,7 @@ attempts=5
 retry_delay_seconds=60 # The local T3 server may be restarting for an update.
 
 read -r -d '' prompt <<'PROMPT'
-The weekly Electricity Map release on this Debian machine failed twice in a row (systemd user service `electricity-map-release`).
+The weekly Electricity Map release on this Debian machine failed (systemd user service `electricity-map-release`).
 
 Diagnose it read-only. Do not change code, edit, commit, push, deploy, or restart the service. Never print secrets.
 - Log: `journalctl --user -u electricity-map-release --since "-3 hours" --no-pager`
