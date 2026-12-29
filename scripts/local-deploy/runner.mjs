@@ -1,4 +1,4 @@
-// Weekly release of map.cujuju.foo, run by T3 Code scheduled tasks on more than one machine.
+// Weekly release of map.cujuju.foo, run by a systemd timer (weekly-release.sh) and usable on any machine.
 // Self-contained (Node built-ins only) so a task can run it straight from origin/main:
 //
 //   git fetch origin main && git show origin/main:scripts/local-deploy/runner.mjs > <tmp>/runner.mjs
