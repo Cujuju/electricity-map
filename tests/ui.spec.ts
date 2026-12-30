@@ -12,6 +12,8 @@ test('app icon defaults to purple, remembers blue, and preserves the workspace',
   await page.goto('/?design=cosmic&lab=changes&state=TX&sector=RES&month=2026-08&custom=kept');
   await expect(page.getByTestId('analysis-studio')).toHaveClass(/theme-cosmic/);
   await expect(page.getByTestId('analysis-studio')).toHaveAttribute('data-theme', 'cosmic');
+  // The lab replaces the legacy month parameter once monthly data loads.
+  await expect(page).toHaveURL(/[?&]to=2026-08(&|$)/);
   const before = page.url();
   await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', '/icons/purple.png');
   await page.getByRole('button', { name: 'App icon', exact: true }).click();

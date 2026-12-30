@@ -24,6 +24,8 @@ for (const design of DESIGNS) {
       'data-design',
       design.id,
     );
+    // The loading state renders its own level-1 heading until the data arrives.
+    await expect(page.getByTestId('national-price')).toBeVisible();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(design.title, {
       useInnerText: true,
     });

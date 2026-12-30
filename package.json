@@ -44,16 +44,31 @@
     "@types/d3-geo": "3.1.1",
     "@types/node": "26.6.6",
     "@types/topojson-client": "3.1.5",
-    "electron": "45.2.2",
+    "electron": "45.8.3",
     "electron-builder": "26.18.0",
     "fflate": "0.8.3",
     "read-excel-file": "9.3.14",
     "rollup-plugin-license": "3.7.1",
     "typescript": "7.0.2",
     "us-atlas": "3.0.1",
-    "vite": "8.3.5",
+    "vite": "8.3.7",
     "vite-plugin-solid": "2.11.15",
-    "wrangler": "4.158.0"
+    "wrangler": "4.177.0"
+  },
+  "overrides": {
+    "@electron/rebuild": {
+      "node-gyp": "^13.2.0"
+    },
+    "@electron/universal": {
+      "minimatch@^9.0.3": "^11.0.25"
+    },
+    "app-builder-lib": {
+      "minimatch@^10.2.5": "^11.0.25",
+      "tar": "^8.2.2"
+    },
+    "babel-plugin-jsx-dom-expressions": {
+      "parse5": "^8.1.1"
+    }
   },
   "productName": "Electricity Map",
   "main": "desktop/main.mjs",
