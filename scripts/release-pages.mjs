@@ -4,19 +4,24 @@
 //   node scripts/release-pages.mjs --ci         validate and test only (no refresh, no deploy)
 //   flags: --no-refresh  --no-deploy  --no-ui
 //
+// UI tests run only when the site changed since the live site's last UI-tested commit, which each
+// deploy records in /api/health. --ci always runs them.
+//
 // Secrets come from the environment or, on macOS, the login Keychain (service
 // "electricity-map-deploy", accounts CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, EIA_API_KEY).
 import { spawn, spawnSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { siteChanges } from './site-changes.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const args = new Set(process.argv.slice(2));
 const ci = args.has('--ci');
 const refresh = !ci && !args.has('--no-refresh');
 const deploy = !ci && !args.has('--no-deploy');
-const ui = !args.has('--no-ui');
+const uiAllowed = !args.has('--no-ui');
+const site = process.env.SITE_URL || 'https://map.cujuju.foo/';
 const project = process.env.PAGES_PROJECT || 'electricity-map';
 const port = Number(process.env.PAGES_DEV_PORT || 8788);
 const windows = process.platform === 'win32';
@@ -49,9 +54,20 @@ function run(command, commandArgs, env = {}) {
     throw new Error(`${command} ${commandArgs.join(' ')} exited with ${result.status ?? result.signal}`);
 }
 
-function git(...gitArgs) {
-  const result = spawnSync('git', gitArgs, { cwd: root, encoding: 'utf8' });
-  return result.status === 0 ? result.stdout.trim() : '';
+async function liveUiTestedCommit() {
+  try {
+    const response = await fetch(new URL('api/health', site), { signal: AbortSignal.timeout(15000) });
+    return (await response.json()).uiTestedCommit;
+  } catch {
+    return undefined;
+  }
+}
+
+// Written only after the UI tests pass or are not needed, so an untested build never claims a commit.
+function recordUiTestedCommit(commit) {
+  const path = join(root, 'dist-pages/api/health.json');
+  const health = JSON.parse(readFileSync(path, 'utf8'));
+  writeFileSync(path, JSON.stringify({ ...health, uiTestedCommit: commit }));
 }
 
 const env = {};
@@ -91,6 +107,9 @@ async function waitFor(url, seconds) {
 }
 
 const started = Date.now();
+const changes = ci ? null : siteChanges(root, await liveUiTestedCommit());
+const ui = uiAllowed && (ci || changes.changed);
+if (changes) console.log(`UI tests: ${ui ? 'run' : 'skipped'} (${uiAllowed ? changes.reason : '--no-ui'}).`);
 if (refresh) run(npm, ['run', 'data:refresh'], env);
 run(npm, ['run', 'check']);
 run(npm, ['test']);
@@ -118,7 +137,8 @@ if (ui) {
   }
 }
 if (deploy) {
-  const sha = git('rev-parse', 'HEAD');
+  const sha = changes.commit;
+  if (sha && (ui || !changes.changed)) recordUiTestedCommit(sha);
   run(
     npx,
     [

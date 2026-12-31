@@ -61,7 +61,9 @@ npm run build:pages && npm run pages:dev   # preview at http://127.0.0.1:8788
 npm run release:weekly -- --force
 ```
 
-This fetches `origin/main` into its own clone, refreshes EIA data, runs all checks and tests, and deploys. It works from any checkout. `npm run release` does the same in the current checkout, which needs `npm install` first.
+This fetches `origin/main` into its own clone, refreshes EIA data, runs the checks and unit tests, and deploys. It works from any checkout. `npm run release` does the same in the current checkout, which needs `npm install` first.
+
+**UI tests.** A release runs the Playwright UI tests only when the site changed. Each deploy records its UI-tested commit as `uiTestedCommit` in `/api/health`; the next release compares against it and skips the UI tests if only data, root docs, unit tests or deploy scripts differ. If the comparison is not possible, they run. `npm run ci:local` always runs them.
 
 **Weekly refresh.** On the Debian machine, the systemd user timer `electricity-map-release.timer` runs `scripts/local-deploy/weekly-release.sh` on Mondays at 09:00 Pacific. It runs `runner.mjs` from `origin/main` without an agent and retries once; if both attempts fail, `report-failure.sh` starts a T3 Code agent thread to diagnose it. Logs: `journalctl --user -u electricity-map-release`. A run skips if the live data is under six days old. Failed tests stop a release, and the site keeps its last good deployment. Refreshed data is deployed but not committed.
 
